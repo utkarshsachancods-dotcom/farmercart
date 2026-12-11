@@ -1,123 +1,137 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Help - FarmerCart</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help &amp; Support - FarmerCart</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-  <div class="logo" onclick="location.href='index.html'">🌾 FarmerCart<span>Direct From Farmer</span></div>
-  <div class="search-box">
-    <input id="searchInput" placeholder="Search Help, Order, Delivery..." onkeyup="searchHelp()">
-    <button onclick="searchHelp()">🔍</button>
+  <a href="index.html" class="logo">🌾 FarmerCart<span>Direct From Farmer</span></a>
+  <form class="search-box" onsubmit="event.preventDefault(); searchHelp();">
+    <label for="searchInput" class="sr-only">Search help topics</label>
+    <input id="searchInput" type="search" placeholder="Search Help, Order, Delivery..." oninput="searchHelp()">
+    <button type="submit" aria-label="Search help">🔍</button>
+  </form>
+  <div class="header-actions">
+    <label for="langSelect" class="sr-only">Language</label>
+    <select id="langSelect" class="lang-small" aria-label="Select Language">
+      <option value="en">🌐 EN</option>
+      <option value="hi">🌐 हिन्दी</option>
+    </select>
+    <a href="farmer-register.html" class="head-btn" data-en="Become Seller">👨‍🌾 Become Seller</a>
+    <a href="login.html" class="head-btn" data-en="Login">Login</a>
+    <a href="cart.html" class="head-cart">🛒 Cart (<span id="cartCount">0</span>)</a>
+    <button type="button" id="menuToggleBtn" class="menu-toggle" aria-expanded="false" aria-controls="mainNav" onclick="toggleNav()">☰ Menu</button>
   </div>
-  <select class="lang-small" onchange="alert('Language feature coming soon')">
-    <option>English</option>
-    <option>हिन्दी</option>
-  </select>
-  <button class="head-btn" onclick="location.href='login.html'">Login</button>
-  <button class="head-cart" onclick="location.href='cart.html'">🛒 Cart (<span id="cartCount">0</span>)</button>
 </header>
-<nav>
-  <a href="index.html">Home</a>
-  <a href="available.html">All Products</a>
-  <a href="seeds.html">Seeds</a>
-  <a href="fertilizer.html">Fertilizer</a>
-  <a href="pesticides.html">Pesticide</a>
-  <a href="fresh-crops.html">Fresh Crops</a>
-  <a href="grocery.html">Grocery</a>
-  <a href="crop.html">Crop Info</a>
-  <a href="farmer-register.html">Become Seller</a>
-  <a href="farmernew.html">Farmer Products</a>
-  <a href="orders.html">My Orders</a>
-  <a href="help.html" class="active">Help</a>
+
+<nav id="mainNav" aria-label="Main navigation">
+  <a href="index.html" data-en="Home">Home</a>
+  <a href="available.html" data-en="All Products">All Products</a>
+  <a href="seeds.html" data-en="Seeds">Seeds</a>
+  <a href="fertilizer.html" data-en="Fertilizer">Fertilizer</a>
+  <a href="pesticides.html" data-en="Pesticides">Pesticides</a>
+  <a href="fresh-crops.html" data-en="Fresh Crops">Fresh Crops</a>
+  <a href="grocery.html" data-en="Grocery">Grocery</a>
+  <a href="crop.html" data-en="Crop Info">Crop Info</a>
+  <a href="farmernew.html" data-en="Farmer Products">Farmer Products</a>
+  <a href="farmer-register.html" class="nav-seller" data-en="Become Seller">👨‍🌾 Become Seller</a>
+  <a href="orders.html" data-en="My Orders">My Orders</a>
+  <a href="help.html" class="active" aria-current="page" data-en="Help">Help</a>
 </nav>
 
 <main>
-  <div class="section-title"><span>Help & Contact</span><span style="font-size:13px">We Reply Within 2 Hours</span></div>
+  <div class="section-title">
+    <h1 style="font-size:20px;color:#1b5e20">Help &amp; Contact</h1>
+    <span class="section-tag">Replies Within 2 Hours</span>
+  </div>
 
-  <div class="card">
-    <h3 style="color:#1b5e20">📞 Contact Us Directly</h3>
+  <section class="card">
+    <h2>📞 Contact Us Directly</h2>
     <div class="row" style="margin-top:12px">
       <div>
-        <label>Call / WhatsApp</label>
+        <p style="font-weight:700;color:#2d3d2d">Call / WhatsApp</p>
         <p><span class="phone-box">📞 9876543210</span></p>
-        <p style="font-size:13px;color:#666;margin-top:6px">9 AM - 9 PM, All 7 Days</p>
-        <br>
-        <button class="btn" onclick="window.open('https://wa.me/919876543210?text=Hello FarmerCart, I need help','_blank')">💬 WhatsApp Us</button>
-        <button class="btn btn-buy" onclick="location.href='tel:9876543210'">📞 Call Now</button>
+        <p style="font-size:13px;color:#555;margin-top:6px">9 AM – 9 PM, All 7 Days</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <a href="https://wa.me/919876543210?text=Hello%20FarmerCart%2C%20I%20need%20help" target="_blank" rel="noopener noreferrer" class="btn">💬 WhatsApp Us</a>
+          <a href="tel:+919876543210" class="btn btn-buy">📞 Call Now</a>
+        </div>
       </div>
       <div>
-        <label>Email</label>
+        <p style="font-weight:700;color:#2d3d2d">Email</p>
         <p><b>support@farmercart.in</b></p>
-        <p style="font-size:13px;color:#666;margin-top:6px">For order, payment and return issues</p>
-        <br>
-        <label>Address</label>
+        <p style="font-size:13px;color:#555;margin-top:4px">For order, payment, and return issues</p>
+        <p style="font-weight:700;color:#2d3d2d;margin-top:12px">Address</p>
         <p style="font-size:14px">FarmerCart, Greater Noida,<br>Uttar Pradesh - 201310</p>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="section-title"><span>❓ Frequently Asked Questions</span></div>
+  <div class="section-title"><h2>❓ Frequently Asked Questions</h2></div>
   <div id="faqList">
-    <div class="cat-faq"><b>Q: My order is not delivered yet. What to do?</b><p>A: Go to My Orders page and check tracking. If it shows Shipped for more than 4 days, call us on 9876543210.</p></div>
-    <div class="cat-faq"><b>Q: How to pay? Is COD available?</b><p>A: Yes, COD (Cash on Delivery), UPI and Card - all 3 are available. You can pay after receiving the product.</p></div>
-    <div class="cat-faq"><b>Q: Return Policy?</b><p>A: 7 Days Easy Return on Damaged Products. Take a photo of the damaged product and WhatsApp us.</p></div>
-    <div class="cat-faq"><b>Q: Delivery Time?</b><p>A: Delivery within 2-4 days in your village / city. Free Delivery above ₹499.</p></div>
-    <div class="cat-faq"><b>Q: How to become a seller / farmer?</b><p>A: Click on Become Seller, fill Name, Mobile Number and Village. Then you can add your own products.</p></div>
-    <div class="cat-faq"><b>Q: Is fertilizer / seed original?</b><p>A: Yes, 100% Original, Company sealed packing. If duplicate, full money will be refunded.</p></div>
-    <div class="cat-faq"><b>Q: Can I talk to farmer directly?</b><p>A: Yes, every product has the farmer's number below it. You can call or WhatsApp directly.</p></div>
-    <div class="cat-faq"><b>Q: How to track my order?</b><p>A: Go to My Orders page - Ordered → Packed → Shipped → Out for Delivery → Delivered, every step is visible.</p></div>
+    <div class="cat-faq"><b>Q: My order is not delivered yet. What should I do?</b><p>A: Check tracking on the My Orders page. If it shows Shipped for more than 4 days, call us on 9876543210.</p></div>
+    <div class="cat-faq"><b>Q: How can I pay? Is COD available?</b><p>A: Yes — Cash on Delivery (COD), UPI, and Card are all available.</p></div>
+    <div class="cat-faq"><b>Q: What is the return policy?</b><p>A: 7-day easy return on damaged products. Share a photo on WhatsApp for quick resolution.</p></div>
+    <div class="cat-faq"><b>Q: How long does delivery take?</b><p>A: Delivery takes 2–4 days. Orders above ₹499 qualify for free delivery.</p></div>
+    <div class="cat-faq"><b>Q: How do I become a farmer seller?</b><p>A: Visit the Become Seller page, enter your name, mobile number, and village, then add your products.</p></div>
+    <div class="cat-faq"><b>Q: Are seeds and fertilizers original?</b><p>A: Yes, 100% original company-sealed packs with a refund guarantee.</p></div>
+    <div class="cat-faq"><b>Q: Can I talk to the farmer directly?</b><p>A: Yes, direct listings include the farmer's Call and WhatsApp buttons.</p></div>
   </div>
 
-  <div class="section-title"><span>✉️ Send Us A Message</span></div>
-  <div class="card">
+  <div class="section-title"><h2>✉️ Send Us A Message</h2></div>
+  <form class="card" onsubmit="sendHelp(event)">
     <div class="row">
-      <div><label>Your Name</label><input id="hname" placeholder="Enter your name"></div>
-      <div><label>Mobile Number</label><input id="hphone" placeholder="10-digit mobile number"></div>
+      <div>
+        <label for="hname">Your Name *</label>
+        <input id="hname" placeholder="Enter your name" required>
+      </div>
+      <div>
+        <label for="hphone">Mobile Number</label>
+        <input id="hphone" type="tel" maxlength="10" placeholder="10-digit mobile number">
+      </div>
     </div>
-    <label>Your Problem / Question</label>
-    <textarea id="hmsg" rows="4" placeholder="Write your problem here - Example: My order #1234 is not delivered yet"></textarea>
-    <br>
-    <button class="btn-blue" onclick="sendHelp()">Send Message on WhatsApp →</button>
-    <p style="font-size:12px;color:#888;margin-top:8px">Your message will open in WhatsApp. We reply within 2 hours (9 AM - 9 PM).</p>
-  </div>
+    <label for="hmsg">Your Question or Issue *</label>
+    <textarea id="hmsg" rows="4" placeholder="Example: My order #FC12345 is not delivered yet" required></textarea>
+    <button class="btn-blue" type="submit" style="margin-top:14px">Send Message on WhatsApp →</button>
+    <p style="font-size:12px;color:#555;margin-top:8px">Opens your message in WhatsApp. Replies within 2 hours (9 AM – 9 PM).</p>
+  </form>
 
   <div class="card" style="text-align:center">
-    <h3 style="color:#1b5e20">Still Need Help?</h3>
-    <p style="margin:8px 0;color:#666">Our team is available 9 AM - 9 PM</p>
-    <button class="btn" onclick="location.href='available.html'">🛒 Continue Shopping</button>
-    <button class="btn btn-buy" onclick="location.href='orders.html'">📦 Track My Order</button>
+    <h2>Still Need Help?</h2>
+    <p style="margin:8px 0;color:#555">Our support team is available 9 AM – 9 PM</p>
+    <a href="available.html" class="btn">🛒 Continue Shopping</a>
+    <a href="orders.html" class="btn btn-buy">📦 Track My Order</a>
   </div>
 </main>
 
-<footer><b>FarmerCart | Seller Only: FarmerCart</b><br>Direct From Farmer | COD / UPI Available | Free Delivery Above ₹499</footer>
+<footer>
+  <b>FarmerCart | Direct From Farmer Seller</b><br>
+  Seeds • Fertilizer • Pesticides • Fresh Crops • Grocery • Farm Tools<br>
+  Support: 📞 <a href="tel:+919876543210">9876543210</a> • ✉️ support@farmercart.in • Greater Noida, UP
+</footer>
 
+<script src="products.js"></script>
+<script src="main.js"></script>
 <script>
-function searchHelp(){
-  let q = (document.getElementById('searchInput').value || '').toLowerCase();
-  let faqs = document.querySelectorAll('#faqList .cat-faq');
-  faqs.forEach(f => {
-    let txt = f.innerText.toLowerCase();
-    f.style.display = txt.includes(q) ? 'block' : 'none';
+function searchHelp() {
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  document.querySelectorAll('#faqList .cat-faq').forEach(f => {
+    f.style.display = f.innerText.toLowerCase().includes(q) ? 'block' : 'none';
   });
-  if(q) document.getElementById('faqList').scrollIntoView({behavior:'smooth'});
 }
-function sendHelp(){
-  let name = document.getElementById('hname').value;
-  let phone = document.getElementById('hphone').value;
-  let msg = document.getElementById('hmsg').value;
-  if(!name || !msg){ alert('Please enter your name and message'); return; }
-  let text = 'Hello FarmerCart,%0AName: ' + encodeURIComponent(name) + '%0APhone: ' + encodeURIComponent(phone) + '%0AProblem: ' + encodeURIComponent(msg);
-  window.open('https://wa.me/919876543210?text=' + text, '_blank');
+
+function sendHelp(e) {
+  e.preventDefault();
+  const name = document.getElementById('hname').value.trim();
+  const phone = document.getElementById('hphone').value.trim();
+  const msg = document.getElementById('hmsg').value.trim();
+  const text = 'Hello FarmerCart,%0AName: ' + encodeURIComponent(name) + '%0APhone: ' + encodeURIComponent(phone) + '%0AProblem: ' + encodeURIComponent(msg);
+  window.open('https://wa.me/919876543210?text=' + text, '_blank', 'noopener,noreferrer');
 }
-function updateCartCount(){
-  let cart = JSON.parse(localStorage.getItem('fc_cart') || '[]');
-  let n = cart.reduce((a,b)=>a+b.qty,0);
-  document.getElementById('cartCount').innerText = n;
-}
-updateCartCount();
 </script>
 </body>
 </html>

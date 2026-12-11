@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Products - FarmerCart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">🌾 FarmerCart<span>Direct From Farmer</span></a>
+  <form class="search-box" onsubmit="return searchFromHeader(event)">
+    <label for="headerSearch" class="sr-only">Search products</label>
+    <input id="headerSearch" type="search" placeholder="Search Seeds, Fertilizer, Pesticides, Mango, Tomato...">
+    <button type="submit" aria-label="Search">🔍</button>
+  </form>
+  <div class="header-actions">
+    <label for="langSelect" class="sr-only">Language</label>
+    <select id="langSelect" class="lang-small" aria-label="Select Language">
+      <option value="en">🌐 EN</option>
+      <option value="hi">🌐 हिन्दी</option>
+    </select>
+    <a href="farmer-register.html" class="head-btn" data-en="Become Seller">👨‍🌾 Become Seller</a>
+    <a href="login.html" class="head-btn" data-en="Login">Login</a>
+    <a href="cart.html" class="head-cart">🛒 Cart (<span id="cartCount">0</span>)</a>
+    <button type="button" id="menuToggleBtn" class="menu-toggle" aria-expanded="false" aria-controls="mainNav" onclick="toggleNav()">☰ Menu</button>
+  </div>
+</header>
+
+<nav id="mainNav" aria-label="Main navigation">
+  <a href="index.html" data-en="Home">Home</a>
+  <a href="available.html" data-en="All Products">All Products</a>
+  <a href="seeds.html" data-en="Seeds">Seeds</a>
+  <a href="fertilizer.html" data-en="Fertilizer">Fertilizer</a>
+  <a href="pesticides.html" data-en="Pesticides">Pesticides</a>
+  <a href="fresh-crops.html" data-en="Fresh Crops">Fresh Crops</a>
+  <a href="grocery.html" data-en="Grocery">Grocery</a>
+  <a href="crop.html" data-en="Crop Info">Crop Info</a>
+  <a href="farmernew.html" class="active" aria-current="page" data-en="Farmer Products">Farmer Products</a>
+  <a href="farmer-register.html" class="nav-seller" data-en="Become Seller">👨‍🌾 Become Seller</a>
+  <a href="orders.html" data-en="My Orders">My Orders</a>
+  <a href="help.html" data-en="Help">Help</a>
+</nav>
+
+<main>
+  <section class="cat-hero">
+    <h1>👨‍🌾 Farmer Products &amp; Seller Dashboard</h1>
+    <p>Direct listings submitted by registered farmers and local sellers. Contact the farmer directly by phone or WhatsApp, or add your own listing.</p>
+    <span>★ Zero Commission • Direct Farmer Contact</span>
+  </section>
+
+  <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <div>
+      <h2>Sell Your Harvest or Agri-Inputs</h2>
+      <p style="font-size:13px;color:#555">Registered farmers and sellers can publish new listings here in seconds.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a href="farmer-register.html" class="btn-buy">👨‍🌾 Register As Farmer</a>
+      <a href="add-product.html" class="btn">➕ Add New Product</a>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h2>Farmer Listings</h2>
+    <span id="farmerProdCount" class="section-tag">0 Listings</span>
+  </div>
+  <div class="grid" id="farmerGrid"></div>
+</main>
+
+<footer>
+  <b>FarmerCart | Direct From Farmer Seller</b><br>
+  Seeds • Fertilizer • Pesticides • Fresh Crops • Grocery • Farm Tools<br>
+  Support: 📞 <a href="tel:+919876543210">9876543210</a> • ✉️ support@farmercart.in • Greater Noida, UP
+</footer>
+
+<script src="products.js"></script>
+<script src="main.js"></script>
+<script>
+function renderFarmerProducts() {
+  const userAdded = JSON.parse(localStorage.getItem('fc_farmer_products') || '[]');
+  const ownerAdded = JSON.parse(localStorage.getItem('fc_custom_products') || '[]');
+  const featuredFarmers = (window.ALL_PRODUCTS || []).filter(p => [101, 201, 401, 402, 403, 501].includes(p.id));
+  const list = [...userAdded, ...ownerAdded, ...featuredFarmers];
+
+  document.getElementById('farmerProdCount').textContent = list.length + ' Listings';
+  document.getElementById('farmerGrid').innerHTML = list.map(p =>
+    renderProductCard(p, { showFarmer: true, showContact: true })
+  ).join('');
+}
+renderFarmerProducts();
+</script>
+</body>
+</html>

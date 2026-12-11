@@ -1,26 +1,146 @@
 <!DOCTYPE html>
-<html><head><title>My Cart - FarmerCart</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Cart - FarmerCart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 <body>
-<header><div class="logo" onclick="location.href='index.html'">FarmerCart</div><button class="head-btn" onclick="location.href='index.html'">Continue Shopping</button><button class="head-btn" onclick="location.href='orders.html'">My Orders</button></header>
-<nav><a href="index.html">Home</a><a href="available.html">All Products</a><a href="seeds.html">Seeds</a><a href="fertilizer.html">Fertilizer</a><a href="pesticides.html">Pesticides</a><a href="fresh-crops.html">Fresh Crops</a><a href="grocery.html">Grocery</a></nav>
+
+<header>
+  <a href="index.html" class="logo">🌾 FarmerCart<span>Direct From Farmer</span></a>
+  <form class="search-box" onsubmit="return searchFromHeader(event)">
+    <label for="headerSearch" class="sr-only">Search products</label>
+    <input id="headerSearch" type="search" placeholder="Search Seeds, Fertilizer, Pesticides, Mango, Tomato...">
+    <button type="submit" aria-label="Search">🔍</button>
+  </form>
+  <div class="header-actions">
+    <label for="langSelect" class="sr-only">Language</label>
+    <select id="langSelect" class="lang-small" aria-label="Select Language">
+      <option value="en">🌐 EN</option>
+      <option value="hi">🌐 हिन्दी</option>
+    </select>
+    <a href="farmer-register.html" class="head-btn" data-en="Become Seller">👨‍🌾 Become Seller</a>
+    <a href="login.html" class="head-btn" data-en="Login">Login</a>
+    <a href="cart.html" class="head-cart">🛒 Cart (<span id="cartCount">0</span>)</a>
+    <button type="button" id="menuToggleBtn" class="menu-toggle" aria-expanded="false" aria-controls="mainNav" onclick="toggleNav()">☰ Menu</button>
+  </div>
+</header>
+
+<nav id="mainNav" aria-label="Main navigation">
+  <a href="index.html" data-en="Home">Home</a>
+  <a href="available.html" data-en="All Products">All Products</a>
+  <a href="seeds.html" data-en="Seeds">Seeds</a>
+  <a href="fertilizer.html" data-en="Fertilizer">Fertilizer</a>
+  <a href="pesticides.html" data-en="Pesticides">Pesticides</a>
+  <a href="fresh-crops.html" data-en="Fresh Crops">Fresh Crops</a>
+  <a href="grocery.html" data-en="Grocery">Grocery</a>
+  <a href="crop.html" data-en="Crop Info">Crop Info</a>
+  <a href="farmernew.html" data-en="Farmer Products">Farmer Products</a>
+  <a href="farmer-register.html" class="nav-seller" data-en="Become Seller">👨‍🌾 Become Seller</a>
+  <a href="orders.html" data-en="My Orders">My Orders</a>
+  <a href="help.html" data-en="Help">Help</a>
+</nav>
+
 <main>
-<h2>My Cart (<span id="count">0</span>) - FarmerCart</h2>
-<div id="cartItems"></div>
-<div class="card" id="priceBox"></div>
-<button class="btn btn-buy" style="padding:15px 36px;font-size:17px" onclick="location.href='checkout.html'">PLACE ORDER →</button>
-<p style="margin-top:8px;color:#666;font-size:13px">Order will go directly to FarmerCart for confirmation.</p>
+  <div class="section-title">
+    <h1 style="font-size:20px;color:#1b5e20">My Cart (<span id="count">0</span>)</h1>
+    <a href="available.html" class="section-link">← Continue Shopping</a>
+  </div>
+
+  <div id="cartItems"></div>
+  <div class="card" id="priceBox" style="display:none"></div>
+  <div id="checkoutBar" style="display:none">
+    <a href="checkout.html" class="btn btn-buy" style="padding:14px 32px;font-size:16px">PLACE ORDER →</a>
+    <p style="margin-top:8px;color:#555;font-size:13px">Your order goes directly to FarmerCart for confirmation.</p>
+  </div>
 </main>
+
+<footer>
+  <b>FarmerCart | Direct From Farmer Seller</b><br>
+  Seeds • Fertilizer • Pesticides • Fresh Crops • Grocery • Farm Tools<br>
+  Support: 📞 <a href="tel:+919876543210">9876543210</a> • ✉️ support@farmercart.in • Greater Noida, UP
+</footer>
+
+<script src="products.js"></script>
+<script src="main.js"></script>
 <script>
-let cart=JSON.parse(localStorage.getItem('fc_cart')||'[]');
-function render(){let box=document.getElementById('cartItems'); document.getElementById('count').innerText=cart.length;
-if(cart.length==0){box.innerHTML='<div class="card"><b>Your Cart is Empty!</b><p>Browse products and add to cart.</p><button class="btn-blue" onclick="location.href=\'available.html\'">Shop Now</button></div>'; document.getElementById('priceBox').innerHTML=''; return;}
-let total=0; box.innerHTML='';
-cart.forEach((c,i)=>{let t=c.price*c.qty; total+=t; box.innerHTML+=`<div class="card"><div style="display:flex;gap:14px;align-items:center"><div style="font-size:48px">${c.emoji}</div><div style="flex:1"><h4>${c.name}</h4><p style="color:#878787;font-size:12px">Seller: FarmerCart • ${c.cat}</p><p><b>₹${c.price}</b> <span class="p-old">₹${c.old}</span></p><p><button style="width:30px;height:30px" onclick="changeQty(${i},-1)">-</button> <b>${c.qty}</b> <button style="width:30px;height:30px" onclick="changeQty(${i},1)">+</button> <button class="btn-outline" onclick="removeItem(${i})">REMOVE</button></p></div><div><b>₹${t}</b></div></div></div>`;});
-let delivery=total>499?0:40; let final=total+delivery;
-document.getElementById('priceBox').innerHTML=`<h3>PRICE DETAILS</h3><p>Price: ₹${total}</p><p>Delivery: ${delivery==0?'FREE':'₹'+delivery}</p><hr><h3>Total: ₹${final}</h3><p style="color:#388e3c">You save ₹${cart.reduce((s,c)=>s+(c.old-c.price)*c.qty,0)}</p>`;}
-function changeQty(i,d){cart[i].qty=Math.max(1,cart[i].qty+d); localStorage.setItem('fc_cart',JSON.stringify(cart)); render();}
-function removeItem(i){cart.splice(i,1); localStorage.setItem('fc_cart',JSON.stringify(cart)); render();}
+let cart = JSON.parse(localStorage.getItem('fc_cart') || '[]');
+
+function render() {
+  const box = document.getElementById('cartItems');
+  const priceBox = document.getElementById('priceBox');
+  const checkoutBar = document.getElementById('checkoutBar');
+  const totalQty = cart.reduce((s, c) => s + (Number(c.qty) || 1), 0);
+  document.getElementById('count').textContent = totalQty;
+  updateCartCount();
+
+  if (cart.length === 0) {
+    box.innerHTML = `<div class="card">
+      <h2>Your Cart is Empty</h2>
+      <p style="margin:8px 0 14px;color:#555">Browse seeds, fertilizers, fresh crops, and farm essentials to add items to your cart.</p>
+      <a href="available.html" class="btn-blue">Shop Now →</a>
+    </div>`;
+    priceBox.style.display = 'none';
+    checkoutBar.style.display = 'none';
+    return;
+  }
+
+  let total = 0;
+  box.innerHTML = cart.map((c, i) => {
+    const qty = Number(c.qty) || 1;
+    const lineTotal = c.price * qty;
+    total += lineTotal;
+    const imgSrc = c.img || (window.CATEGORY_IMAGES && window.CATEGORY_IMAGES[c.cat]) || 'images/seeds.svg';
+    return `<div class="card">
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+        <img src="${imgSrc}" alt="${c.name}" width="64" height="64" style="object-fit:contain">
+        <div style="flex:1;min-width:190px">
+          <h3>${c.name}</h3>
+          <p style="color:#555;font-size:12px">Seller: ${c.seller || 'FarmerCart'} • ${c.cat}</p>
+          <p style="margin:4px 0"><b>₹${c.price}</b> ${c.old ? `<span class="p-old">₹${c.old}</span>` : ''}</p>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap">
+            <button type="button" class="btn-outline" style="padding:4px 12px" aria-label="Decrease quantity of ${c.name}" onclick="changeQty(${i},-1)">−</button>
+            <b>${qty}</b>
+            <button type="button" class="btn-outline" style="padding:4px 12px" aria-label="Increase quantity of ${c.name}" onclick="changeQty(${i},1)">+</button>
+            <button type="button" class="btn-outline" onclick="removeItem(${i})">REMOVE</button>
+          </div>
+        </div>
+        <div style="font-size:18px;font-weight:800;color:#1b5e20">₹${lineTotal}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const delivery = total >= 499 ? 0 : 40;
+  const finalTotal = total + delivery;
+  const savings = cart.reduce((s, c) => s + Math.max(0, (c.old || c.price) - c.price) * (Number(c.qty) || 1), 0);
+
+  priceBox.style.display = 'block';
+  checkoutBar.style.display = 'block';
+  priceBox.innerHTML = `<h2>PRICE DETAILS</h2>
+    <p style="margin-top:8px">Subtotal (${totalQty} items): <b>₹${total}</b></p>
+    <p>Delivery Charges: <b>${delivery === 0 ? 'FREE' : '₹' + delivery}</b> ${delivery > 0 ? '<span style="font-size:12px;color:#555">(Free above ₹499)</span>' : ''}</p>
+    <hr style="margin:10px 0;border:none;border-top:1px solid #e8e0c9">
+    <h3>Total Payable: ₹${finalTotal}</h3>
+    ${savings > 0 ? `<p style="color:#1b5e20;font-weight:700;margin-top:4px">You save ₹${savings} on this order!</p>` : ''}`;
+}
+
+function changeQty(i, d) {
+  cart[i].qty = Math.max(1, (Number(cart[i].qty) || 1) + d);
+  localStorage.setItem('fc_cart', JSON.stringify(cart));
+  render();
+}
+
+function removeItem(i) {
+  const removed = cart[i]?.name || 'Item';
+  cart.splice(i, 1);
+  localStorage.setItem('fc_cart', JSON.stringify(cart));
+  showToast(removed + ' removed from cart');
+  render();
+}
+
 render();
 </script>
-<footer><b>FarmerCart | Seller Only: FarmerCart</b></footer>
-</body></html>
+</body>
+</html>

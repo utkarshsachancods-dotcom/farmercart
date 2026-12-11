@@ -1,183 +1,192 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>All Products - FarmerCart</title>
-<link rel="stylesheet" href="style.css">
-<script src="products.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Products - FarmerCart</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-  <div class="logo" onclick="location.href='index.html'">🌾 FarmerCart<span>Direct From Farmer</span></div>
-  <div class="search-box">
-    <input id="searchInput" placeholder="Search All Products, Seeds, Mango..." onkeyup="renderList()">
-    <button onclick="renderList()">🔍</button>
+  <a href="index.html" class="logo">🌾 FarmerCart<span>Direct From Farmer</span></a>
+  <form class="search-box" onsubmit="event.preventDefault(); renderList();">
+    <label for="searchInput" class="sr-only">Search all products</label>
+    <input id="searchInput" type="search" placeholder="Search All Products, Seeds, Mango..." oninput="renderList()">
+    <button type="submit" aria-label="Search">🔍</button>
+  </form>
+  <div class="header-actions">
+    <label for="langSelect" class="sr-only">Language</label>
+    <select id="langSelect" class="lang-small" aria-label="Select Language">
+      <option value="en">🌐 EN</option>
+      <option value="hi">🌐 हिन्दी</option>
+    </select>
+    <a href="farmer-register.html" class="head-btn" data-en="Become Seller">👨‍🌾 Become Seller</a>
+    <a href="login.html" class="head-btn" data-en="Login">Login</a>
+    <a href="cart.html" class="head-cart">🛒 Cart (<span id="cartCount">0</span>)</a>
+    <button type="button" id="menuToggleBtn" class="menu-toggle" aria-expanded="false" aria-controls="mainNav" onclick="toggleNav()">☰ Menu</button>
   </div>
-  <select class="lang-small" onchange="alert('Language feature coming soon')">
-    <option>English</option>
-    <option>हिन्दी</option>
-  </select>
-  <button class="head-btn" onclick="location.href='login.html'">Login</button>
-  <button class="head-cart" onclick="location.href='cart.html'">🛒 Cart (<span id="cartCount">0</span>)</button>
 </header>
-<nav>
-  <a href="index.html">Home</a>
-  <a href="available.html" class="active">All Products</a>
-  <a href="seeds.html">Seeds</a>
-  <a href="fertilizer.html">Fertilizer</a>
-  <a href="pesticides.html">Pesticide</a>
-  <a href="fresh-crops.html">Fresh Crops</a>
-  <a href="grocery.html">Grocery</a>
-  <a href="crop.html">Crop Info</a>
-  <a href="farmer-register.html">Become Seller</a>
-  <a href="orders.html">My Orders</a>
-  <a href="help.html">Help</a>
+
+<nav id="mainNav" aria-label="Main navigation">
+  <a href="index.html" data-en="Home">Home</a>
+  <a href="available.html" class="active" aria-current="page" data-en="All Products">All Products</a>
+  <a href="seeds.html" data-en="Seeds">Seeds</a>
+  <a href="fertilizer.html" data-en="Fertilizer">Fertilizer</a>
+  <a href="pesticides.html" data-en="Pesticides">Pesticides</a>
+  <a href="fresh-crops.html" data-en="Fresh Crops">Fresh Crops</a>
+  <a href="grocery.html" data-en="Grocery">Grocery</a>
+  <a href="crop.html" data-en="Crop Info">Crop Info</a>
+  <a href="farmernew.html" data-en="Farmer Products">Farmer Products</a>
+  <a href="farmer-register.html" class="nav-seller" data-en="Become Seller">👨‍🌾 Become Seller</a>
+  <a href="orders.html" data-en="My Orders">My Orders</a>
+  <a href="help.html" data-en="Help">Help</a>
 </nav>
 
 <main>
-  <div class="section-title"><span>All Products - FarmerCart Only Seller</span><span id="count" style="font-size:13px"></span></div>
+  <div class="section-title">
+    <h1 style="font-size:20px;color:#1b5e20" data-en="All Products">All Products - Direct From Farmer</h1>
+    <span id="count" class="section-tag">0 Products</span>
+  </div>
 
-  <div class="card" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-    <select id="sort" onchange="renderList()" style="max-width:210px">
+  <div class="cat-filter">
+    <label for="sort" class="sr-only">Sort products</label>
+    <select id="sort" onchange="renderList()">
       <option value="">Sort: Popularity</option>
       <option value="low">Price: Low to High</option>
       <option value="high">Price: High to Low</option>
       <option value="rating">Top Rated</option>
     </select>
 
-    <select id="filterCat" onchange="renderList()" style="max-width:210px">
+    <label for="filterCat" class="sr-only">Filter by category</label>
+    <select id="filterCat" onchange="syncChips(); renderList()">
       <option value="">All Categories</option>
-      <option value="Seed">Seed</option>
+      <option value="Seed">Seeds</option>
       <option value="Fertilizer">Fertilizer</option>
-      <option value="Pesticide">Pesticide</option>
-      <option value="Fresh">Fresh</option>
+      <option value="Pesticide">Pesticides</option>
+      <option value="Fresh">Fresh Crops</option>
       <option value="Grocery">Grocery</option>
+      <option value="Tools">Tools</option>
     </select>
 
-    <select id="filterPrice" onchange="renderList()" style="max-width:210px">
+    <label for="filterPrice" class="sr-only">Filter by price</label>
+    <select id="filterPrice" onchange="renderList()">
       <option value="">All Prices</option>
       <option value="0-200">Under ₹200</option>
       <option value="200-500">₹200 - ₹500</option>
       <option value="500-99999">Above ₹500</option>
     </select>
 
-    <button class="btn-blue" onclick="location.href='cart.html'">Go to Cart →</button>
-    <button class="btn-outline" onclick="clearFilters()">Clear Filters</button>
+    <a href="cart.html" class="btn-blue">Go to Cart →</a>
+    <button type="button" class="btn-outline" onclick="clearFilters()">Clear Filters</button>
   </div>
 
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-    <span class="badge" onclick="setCat('')">All (250)</span>
-    <span class="badge" onclick="setCat('Seed')">🌱 Seeds (50)</span>
-    <span class="badge" onclick="setCat('Fertilizer')">🧪 Fertilizer (50)</span>
-    <span class="badge" onclick="setCat('Pesticide')">🧴 Pesticide (50)</span>
-    <span class="badge" onclick="setCat('Fresh')">🥭 Fresh (50)</span>
-    <span class="badge" onclick="setCat('Grocery')">🍚 Grocery (50)</span>
-  </div>
+  <div class="chip-row" id="chipRow" role="group" aria-label="Category quick filters"></div>
 
   <div class="grid" id="list"></div>
 </main>
 
-<footer><b>FarmerCart | Seller Only: FarmerCart</b><br>Direct From Farmer | COD / UPI Available | Free Delivery Above ₹499</footer>
+<footer>
+  <b>FarmerCart | Direct From Farmer Seller</b><br>
+  Seeds • Fertilizer • Pesticides • Fresh Crops • Grocery • Farm Tools<br>
+  Support: 📞 <a href="tel:+919876543210">9876543210</a> • ✉️ support@farmercart.in • Greater Noida, UP
+</footer>
 
+<script src="products.js"></script>
+<script src="main.js"></script>
 <script>
-// Products - products.js se aayenge (250 Products)
-let products = JSON.parse(localStorage.getItem('fc_products') || '[]');
+const allCatalog = getCatalog();
 
-// Agar localStorage khaali hai aur products.js me ALL_PRODUCTS hai to wahi use karo
-if(products.length == 0 && typeof ALL_PRODUCTS !== 'undefined'){
-  products = ALL_PRODUCTS;
-  localStorage.setItem('fc_products', JSON.stringify(products));
-}
-
-// Agar phir bhi khaali hai (products.js nahi hai) to backup 12 products
-if(products.length == 0){
-  products = [
-    {id:1,cat:'Seed',name:'Tomato Seeds - Hybrid (100g)',price:149,old:249,rating:'4.6',emoji:'🍅',stock:'In Stock',phone:'9876543210'},
-    {id:2,cat:'Seed',name:'Wheat Seeds - HD 2967 (5kg)',price:349,old:499,rating:'4.7',emoji:'🌾',stock:'In Stock',phone:'9876543210'},
-    {id:4,cat:'Fertilizer',name:'Urea Fertilizer - 45kg Bag',price:299,old:399,rating:'4.6',emoji:'🧪',stock:'In Stock',phone:'9876543210'},
-    {id:5,cat:'Fertilizer',name:'DAP Fertilizer - 50kg Bag',price:1299,old:1599,rating:'4.8',emoji:'🧪',stock:'In Stock',phone:'9876543210'},
-    {id:7,cat:'Pesticide',name:'Neem Oil Pesticide - 1 Litre',price:299,old:449,rating:'4.6',emoji:'🧴',stock:'In Stock',phone:'9876543210'},
-    {id:9,cat:'Fresh',name:'Mango (Dussehri) - 1kg',price:60,old:99,rating:'4.6',emoji:'🥭',stock:'300 kg',phone:'9876543210'},
-    {id:12,cat:'Grocery',name:'Atta - Whole Wheat 5kg',price:249,old:329,rating:'4.6',emoji:'🌾',stock:'In Stock',phone:'9876543210'}
+function buildChips() {
+  const counts = {
+    '': allCatalog.length,
+    Seed: allCatalog.filter(p => p.cat === 'Seed').length,
+    Fertilizer: allCatalog.filter(p => p.cat === 'Fertilizer').length,
+    Pesticide: allCatalog.filter(p => p.cat === 'Pesticide').length,
+    Fresh: allCatalog.filter(p => p.cat === 'Fresh').length,
+    Grocery: allCatalog.filter(p => p.cat === 'Grocery').length,
+    Tools: allCatalog.filter(p => p.cat === 'Tools').length
+  };
+  const chips = [
+    { val: '', label: `All (${counts['']})` },
+    { val: 'Seed', label: `🌱 Seeds (${counts.Seed})` },
+    { val: 'Fertilizer', label: `🧪 Fertilizer (${counts.Fertilizer})` },
+    { val: 'Pesticide', label: `🛡️ Pesticide (${counts.Pesticide})` },
+    { val: 'Fresh', label: `🥭 Fresh (${counts.Fresh})` },
+    { val: 'Grocery', label: `🛒 Grocery (${counts.Grocery})` },
+    { val: 'Tools', label: `🧰 Tools (${counts.Tools})` }
   ];
+  document.getElementById('chipRow').innerHTML = chips.map(c =>
+    `<button type="button" class="filter-chip" data-cat="${c.val}" onclick="setCat('${c.val}')">${c.label}</button>`
+  ).join('');
+  syncChips();
 }
 
-function setCat(c){
+function syncChips() {
+  const activeCat = document.getElementById('filterCat').value;
+  document.querySelectorAll('#chipRow .filter-chip').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-cat') === activeCat);
+  });
+}
+
+function setCat(c) {
   document.getElementById('filterCat').value = c;
+  syncChips();
   renderList();
 }
-function clearFilters(){
+
+function clearFilters() {
   document.getElementById('searchInput').value = '';
   document.getElementById('filterCat').value = '';
   document.getElementById('filterPrice').value = '';
   document.getElementById('sort').value = '';
   localStorage.removeItem('fc_search');
+  syncChips();
   renderList();
 }
 
-function renderList(){
-  let q = (document.getElementById('searchInput').value || localStorage.getItem('fc_search') || '').toLowerCase();
-  let sort = document.getElementById('sort').value;
-  let cat = document.getElementById('filterCat').value;
-  let pr = document.getElementById('filterPrice').value;
+function renderList() {
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const sort = document.getElementById('sort').value;
+  const cat = document.getElementById('filterCat').value;
+  const pr = document.getElementById('filterPrice').value;
 
-  let list = products.filter(p => {
-    let okQ = p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
-    let okCat = !cat || p.cat == cat;
+  let list = allCatalog.filter(p => {
+    const okQ = !q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q) || (p.desc && p.desc.toLowerCase().includes(q));
+    const okCat = !cat || p.cat === cat;
     let okPr = true;
-    if(pr == '0-200') okPr = p.price <= 200;
-    if(pr == '200-500') okPr = p.price > 200 && p.price <= 500;
-    if(pr == '500-99999') okPr = p.price > 500;
+    if (pr === '0-200') okPr = p.price <= 200;
+    if (pr === '200-500') okPr = p.price > 200 && p.price <= 500;
+    if (pr === '500-99999') okPr = p.price > 500;
     return okQ && okCat && okPr;
   });
 
-  if(sort == 'low') list.sort((a,b) => a.price - b.price);
-  if(sort == 'high') list.sort((a,b) => b.price - a.price);
-  if(sort == 'rating') list.sort((a,b) => parseFloat(b.rating) - parseFloat(a.rating));
+  if (sort === 'low') list.sort((a, b) => a.price - b.price);
+  if (sort === 'high') list.sort((a, b) => b.price - a.price);
+  if (sort === 'rating') list.sort((a, b) => parseFloat(b.rating) - parseFloat(a.rating));
 
-  document.getElementById('count').innerText = list.length + ' Products Found';
-  let g = document.getElementById('list');
-  if(list.length == 0){ g.innerHTML = '<div class="card">No products found. <a href="#" onclick="clearFilters()" style="color:#2e7d32">Clear Filters</a></div>'; return; }
+  document.getElementById('count').textContent = list.length + ' Products Found';
+  const grid = document.getElementById('list');
+  if (list.length === 0) {
+    grid.innerHTML = '<div class="card"><p>No products match your search.</p><br><button type="button" class="btn-outline" onclick="clearFilters()">Clear Filters</button></div>';
+    return;
+  }
 
-  g.innerHTML = list.map(p => {
-    let off = Math.round((1 - p.price / p.old) * 100);
-    return `<div class="p-card">
-      <div class="p-img">${p.emoji}</div>
-      <span class="badge">${p.cat}</span>
-      <h4>${p.name}</h4>
-      <p><span class="p-rating">${p.rating} ★</span> <span style="font-size:12px;color:#888">| ${p.stock}</span></p>
-      <p class="p-price">₹${p.price} <span class="p-old">₹${p.old}</span> <span class="p-off">${off}% off</span></p>
-      <p class="p-delivery">FREE Delivery • COD Available</p>
-      <p style="margin-top:6px"><span class="phone-box">Seller: FarmerCart • 📞 ${p.phone || '9876543210'}</span></p>
-      <button class="btn" onclick="addToCart(${p.id})">ADD TO CART</button>
-      <button class="btn btn-buy" onclick="buyNow(${p.id})">BUY NOW</button>
-    </div>`;
-  }).join('');
+  grid.innerHTML = list.map(p => renderProductCard(p, { showFarmer: false, showContact: false })).join('');
 }
 
-function addToCart(id){
-  let cart = JSON.parse(localStorage.getItem('fc_cart') || '[]');
-  let p = products.find(x => x.id == id);
-  let ex = cart.find(x => x.id == id);
-  if(ex) ex.qty++;
-  else cart.push({...p, qty:1});
-  localStorage.setItem('fc_cart', JSON.stringify(cart));
-  updateCartCount();
-  alert(p.name + ' added to cart!');
+const params = new URLSearchParams(location.search);
+if (params.get('cat')) {
+  document.getElementById('filterCat').value = params.get('cat');
 }
-function buyNow(id){ addToCart(id); location.href='cart.html'; }
-function updateCartCount(){
-  let cart = JSON.parse(localStorage.getItem('fc_cart') || '[]');
-  let n = cart.reduce((a,b)=>a+b.qty,0);
-  document.getElementById('cartCount').innerText = n;
-}
-
-// Header search se aaya hua search pehle se bhara ho
-if(localStorage.getItem('fc_search')){
+if (params.get('q')) {
+  document.getElementById('searchInput').value = params.get('q');
+} else if (localStorage.getItem('fc_search')) {
   document.getElementById('searchInput').value = localStorage.getItem('fc_search');
 }
+
+buildChips();
 renderList();
-updateCartCount();
 </script>
 </body>
 </html>

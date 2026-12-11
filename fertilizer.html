@@ -1,45 +1,54 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Fertilizer - FarmerCart</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fertilizer - FarmerCart</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-  <div class="logo" onclick="location.href='index.html'">🌾 FarmerCart<span>Direct From Farmer</span></div>
-  <div class="search-box">
-    <input id="searchInput" placeholder="Search Fertilizer, Urea, DAP, NPK..." onkeyup="render()">
-    <button onclick="render()">🔍</button>
+  <a href="index.html" class="logo">🌾 FarmerCart<span>Direct From Farmer</span></a>
+  <form class="search-box" onsubmit="return searchFromHeader(event)">
+    <label for="headerSearch" class="sr-only">Search products</label>
+    <input id="headerSearch" type="search" placeholder="Search Seeds, Fertilizer, Pesticides, Mango, Tomato...">
+    <button type="submit" aria-label="Search">🔍</button>
+  </form>
+  <div class="header-actions">
+    <label for="langSelect" class="sr-only">Language</label>
+    <select id="langSelect" class="lang-small" aria-label="Select Language">
+      <option value="en">🌐 EN</option>
+      <option value="hi">🌐 हिन्दी</option>
+    </select>
+    <a href="farmer-register.html" class="head-btn" data-en="Become Seller">👨‍🌾 Become Seller</a>
+    <a href="login.html" class="head-btn" data-en="Login">Login</a>
+    <a href="cart.html" class="head-cart">🛒 Cart (<span id="cartCount">0</span>)</a>
+    <button type="button" id="menuToggleBtn" class="menu-toggle" aria-expanded="false" aria-controls="mainNav" onclick="toggleNav()">☰ Menu</button>
   </div>
-  <select class="lang-small" onchange="alert('Language feature coming soon')">
-    <option>English</option>
-    <option>हिन्दी</option>
-  </select>
-  <button class="head-btn" onclick="location.href='login.html'">Login</button>
-  <button class="head-cart" onclick="location.href='cart.html'">🛒 Cart (<span id="cartCount">0</span>)</button>
 </header>
-<nav>
-  <a href="index.html">Home</a>
-  <a href="available.html">All Products</a>
-  <a href="seeds.html">Seeds</a>
-  <a href="fertilizer.html" class="active">Fertilizer</a>
-  <a href="pesticides.html">Pesticide</a>
-  <a href="fresh-crops.html">Fresh Crops</a>
-  <a href="grocery.html">Grocery</a>
-  <a href="crop.html">Crop Info</a>
-  <a href="farmer-register.html">Become Seller</a>
-  <a href="farmernew.html">Farmer Products</a>
-  <a href="orders.html">My Orders</a>
-  <a href="help.html">Help</a>
+
+<nav id="mainNav" aria-label="Main navigation">
+  <a href="index.html" data-en="Home">Home</a>
+  <a href="available.html" data-en="All Products">All Products</a>
+  <a href="seeds.html" data-en="Seeds">Seeds</a>
+  <a href="fertilizer.html" class="active" aria-current="page" data-en="Fertilizer">Fertilizer</a>
+  <a href="pesticides.html" data-en="Pesticides">Pesticides</a>
+  <a href="fresh-crops.html" data-en="Fresh Crops">Fresh Crops</a>
+  <a href="grocery.html" data-en="Grocery">Grocery</a>
+  <a href="crop.html" data-en="Crop Info">Crop Info</a>
+  <a href="farmernew.html" data-en="Farmer Products">Farmer Products</a>
+  <a href="farmer-register.html" class="nav-seller" data-en="Become Seller">👨‍🌾 Become Seller</a>
+  <a href="orders.html" data-en="My Orders">My Orders</a>
+  <a href="help.html" data-en="Help">Help</a>
 </nav>
 
 <main>
-  <div class="cat-hero">
-    <h2>🧪 Fertilizer - Plant Nutrition</h2>
-    <p>Urea, DAP, NPK, Potash, Zinc, Organic Fertilizer - Original Company Fertilizer At The Right Price. Double Your Yield.</p>
-    <span>★ Seller Only: FarmerCart | Free Delivery Above ₹499</span>
-  </div>
+  <section class="cat-hero">
+    <h1>🧪 Fertilizer - Plant Nutrition</h1>
+    <p>Urea, DAP, NPK, Potash, Zinc, and Organic Fertilizer — original sealed company bags at fair prices.</p>
+    <span>★ Seller: FarmerCart | Free Delivery Above ₹499</span>
+  </section>
 
   <div class="cat-stats">
     <div><b>50</b> Fertilizers</div>
@@ -49,144 +58,77 @@
   </div>
 
   <div class="cat-filter">
-    <input id="searchInput2" placeholder="Search fertilizer..." onkeyup="document.getElementById('searchInput').value=this.value;render()">
+    <label for="searchInput2" class="sr-only">Filter fertilizers by name</label>
+    <input id="searchInput2" type="search" placeholder="Search fertilizer..." oninput="render()">
+    <label for="sort" class="sr-only">Sort fertilizers</label>
     <select id="sort" onchange="render()">
       <option value="">Sort: Popularity</option>
       <option value="low">Price: Low to High</option>
       <option value="high">Price: High to Low</option>
     </select>
+    <label for="price" class="sr-only">Filter fertilizers by price</label>
     <select id="price" onchange="render()">
       <option value="">All Prices</option>
       <option value="0-300">Under ₹300</option>
       <option value="300-800">₹300 - ₹800</option>
       <option value="800-2000">Above ₹800</option>
     </select>
-    <button class="btn-blue" onclick="location.href='cart.html'">Go to Cart →</button>
+    <a href="cart.html" class="btn-blue">Go to Cart →</a>
   </div>
 
-  <div class="section-title"><span>All Fertilizers - 50 Products</span><span id="count" style="font-size:13px"></span></div>
+  <div class="section-title">
+    <h2>All Fertilizers - 50 Products</h2>
+    <span id="count" class="section-tag">50 Products Found</span>
+  </div>
   <div class="cat-grid" id="list"></div>
 
-  <div class="section-title"><span>🧪 Fertilizer Guide</span></div>
+  <div class="section-title"><h2>🧪 Fertilizer Guide</h2></div>
   <div class="cat-info">
     <h3>Complete Fertilizer Schedule</h3>
     <p style="line-height:1.9;margin-top:8px">
-    <b>Base Dose (Before Sowing):</b> DAP + Potash + Zinc - Roots will be strong.<br>
-    <b>After 20 Days:</b> Urea - Crop will be green, growth will be fast.<br>
-    <b>After 40 Days:</b> NPK 19:19:19 - More flowers and fruits.<br>
-    <b>After 60 Days:</b> Potash - Grain will be heavy, weight will increase.<br>
-    <b>Organic:</b> Vermicompost every 30 days - Soil will stay soft.
+      <b>Base Dose (Before Sowing):</b> DAP + Potash + Zinc — helps roots grow strong.<br>
+      <b>After 20 Days:</b> Urea — keeps crop lush green with steady growth.<br>
+      <b>After 40 Days:</b> NPK 19:19:19 — supports more flowers and fruits.<br>
+      <b>After 60 Days:</b> Potash — improves grain weight and shine.<br>
+      <b>Organic:</b> Vermicompost every 30 days — keeps soil healthy and soft.
     </p>
   </div>
 
-  <div class="section-title"><span>⭐ Reviews</span></div>
+  <div class="section-title"><h2>⭐ Reviews</h2></div>
   <div class="cat-review"><b>Deepanshu Bhati - Dadri ★★★★★</b><p>"Bought DAP 50kg, rate was lower than market. Delivery arrived in 2 days."</p></div>
-  <div class="cat-review"><b>Prabal Gangwar ★★★★★</b><p>"Bought Vermicompost, taste of vegetables improved. Now I buy every month."</p></div>
+  <div class="cat-review"><b>Prabal Gangwar ★★★★★</b><p>"Bought Vermicompost, taste of vegetables improved. Now I order every month."</p></div>
 
-  <div class="section-title"><span>❓ Fertilizer FAQs</span></div>
-  <div class="cat-faq"><b>Q: How much Urea for 1 acre?</b><p>A: Wheat - 45kg, Paddy - 50kg. Written on the packet.</p></div>
-  <div class="cat-faq"><b>Q: Is fertilizer original?</b><p>A: Yes, 100% Original, Company sealed packing. If duplicate, money will be refunded.</p></div>
+  <div class="section-title"><h2>❓ Fertilizer FAQs</h2></div>
+  <div class="cat-faq"><b>Q: How much Urea for 1 acre?</b><p>A: Wheat - 45kg, Paddy - 50kg. Dosage is printed on each bag.</p></div>
+  <div class="cat-faq"><b>Q: Is fertilizer original?</b><p>A: Yes, 100% original, company-sealed packing with refund guarantee.</p></div>
 </main>
 
-<footer><b>FarmerCart | Seller Only: FarmerCart</b><br>Direct From Farmer | COD / UPI Available | Free Delivery Above ₹499</footer>
+<footer>
+  <b>FarmerCart | Direct From Farmer Seller</b><br>
+  Seeds • Fertilizer • Pesticides • Fresh Crops • Grocery • Farm Tools<br>
+  Support: 📞 <a href="tel:+919876543210">9876543210</a> • ✉️ support@farmercart.in • Greater Noida, UP
+</footer>
 
+<script src="products.js"></script>
+<script src="main.js"></script>
 <script>
-let all=[
-{id:201,name:'Urea Fertilizer - 45kg Bag',price:299,old:399,rating:'4.6',emoji:'🧪',stock:'In Stock',desc:'Fast growth, green crop',tag:'BESTSELLER'},
-{id:202,name:'DAP Fertilizer - 50kg Bag',price:1299,old:1599,rating:'4.8',emoji:'🧪',stock:'In Stock',desc:'Strong roots, before sowing',tag:'BESTSELLER'},
-{id:203,name:'NPK 19:19:19 - 1kg',price:249,old:349,rating:'4.5',emoji:'🧪',stock:'In Stock',desc:'All-rounder fertilizer',tag:''},
-{id:204,name:'Potash - MOP 50kg',price:899,old:1099,rating:'4.4',emoji:'🧪',stock:'In Stock',desc:'Heavy grain, more weight',tag:''},
-{id:205,name:'Zinc Sulphate - 5kg',price:349,old:449,rating:'4.5',emoji:'🧪',stock:'In Stock',desc:'Leaves will not turn yellow',tag:''},
-{id:206,name:'Super Phosphate - 50kg',price:499,old:649,rating:'4.4',emoji:'🧪',stock:'In Stock',desc:'More flowers',tag:''},
-{id:207,name:'Vermicompost - 10kg Organic',price:299,old:399,rating:'4.7',emoji:'🌱',stock:'In Stock',desc:'Organic, soft soil',tag:'ORGANIC'},
-{id:208,name:'Gobar Khad - Organic 20kg',price:199,old:299,rating:'4.6',emoji:'🌱',stock:'In Stock',desc:'Desi fertilizer, good taste',tag:'ORGANIC'},
-{id:209,name:'NPK 12:32:16 - 25kg',price:999,old:1299,rating:'4.6',emoji:'🧪',stock:'In Stock',desc:'Best for potato, onion',tag:'NEW'},
-{id:210,name:'Calcium Nitrate - 5kg',price:449,old:599,rating:'4.5',emoji:'🧪',stock:'In Stock',desc:'For tomato, will not crack',tag:'NEW'},
-{id:211,name:'Magnesium Sulphate - 5kg',price:299,old:399,rating:'4.4',emoji:'🧪',stock:'In Stock',desc:'Leaf will stay green',tag:''},
-{id:212,name:'Boron - 1kg',price:199,old:279,rating:'4.3',emoji:'🧪',stock:'In Stock',desc:'Fruit falling will stop',tag:''},
-{id:213,name:'Sulphur - 5kg',price:249,old:329,rating:'4.5',emoji:'🧪',stock:'In Stock',desc:'For mustard, onion',tag:''},
-{id:214,name:'Humic Acid - 1 Litre',price:349,old:479,rating:'4.6',emoji:'🧴',stock:'In Stock',desc:'Liquid fertilizer, fast effect',tag:'NEW'},
-{id:215,name:'Seaweed Extract - 1 Litre',price:399,old:549,rating:'4.7',emoji:'🌊',stock:'In Stock',desc:'Natural growth hormone',tag:'ORGANIC'},
-{id:216,name:'Micronutrient Mix - 1kg',price:299,old:399,rating:'4.5',emoji:'🧪',stock:'In Stock',desc:'All deficiencies together',tag:''},
-{id:217,name:'Urea + DAP Combo',price:1499,old:1999,rating:'4.8',emoji:'🎁',stock:'In Stock',desc:'Combo offer, save ₹500',tag:'COMBO'},
-{id:218,name:'Organic Jeevamrut - 5 Litre',price:249,old:349,rating:'4.6',emoji:'🌱',stock:'In Stock',desc:'Desi method, 100% organic',tag:'ORGANIC'},
-{id:219,name:'NPK 20:20:0 - 25kg',price:899,old:1199,rating:'4.6',emoji:'🧪',stock:'In Stock',desc:'Best for wheat, paddy',tag:''},
-{id:220,name:'NPK 13:0:45 - 1kg',price:349,old:479,rating:'4.6',emoji:'🧪',stock:'In Stock',desc:'For fruit size',tag:'NEW'},
-{id:221,name:'NPK 0:52:34 - 1kg',price:379,old:499,rating:'4.7',emoji:'🧪',stock:'In Stock',desc:'More flowering',tag:''},
-{id:222,name:'Ammonium Sulphate - 25kg',price:649,old:849,rating:'4.5',emoji:'🧪',stock:'In Stock',desc:'For paddy, wheat',tag:''},
-{id:223,name:'Urea Phosphate - 1kg',price:299,old:399,rating:'4.6',emoji:'🧪',stock:'In Stock',desc:'Fast nitrogen + phosphorus',tag:''},
-{id:224,name:'Iron Sulphate - 2kg',price:249,old:349,rating:'4.5',emoji:'🧪',stock:'In Stock',desc:'Green leaves',tag:''},
-{id:225,name:'Copper Sulphate - 1kg',price:329,old:449,rating:'4.5',emoji:'🧪',stock:'In Stock',desc:'Fungus control + nutrition',tag:''},
-{id:226,name:'Manganese Sulphate - 1kg',price:279,old:379,rating:'4.5',emoji:'🧪',stock:'In Stock',desc:'Healthy growth',tag:''},
-{id:227,name:'Sulphur 90% - 5kg',price:399,old:549,rating:'4.6',emoji:'🧪',stock:'In Stock',desc:'For oilseeds',tag:''},
-{id:228,name:'Gypsum - 25kg',price:499,old:699,rating:'4.5',emoji:'🧪',stock:'In Stock',desc:'Soil soft, calcium',tag:''},
-{id:229,name:'Rock Phosphate - 25kg',price:599,old:799,rating:'4.5',emoji:'🧪',stock:'In Stock',desc:'Slow release phosphorus',tag:'ORGANIC'},
-{id:230,name:'Poultry Manure - 10kg',price:349,old:479,rating:'4.6',emoji:'🐔',stock:'In Stock',desc:'High nitrogen organic',tag:'ORGANIC'},
-{id:231,name:'Mustard Cake - 5kg',price:299,old:429,rating:'4.6',emoji:'🌿',stock:'In Stock',desc:'Organic nitrogen',tag:'ORGANIC'},
-{id:232,name:'Karanj Cake - 5kg',price:329,old:449,rating:'4.5',emoji:'🌿',stock:'In Stock',desc:'Pest repellent + manure',tag:'ORGANIC'},
-{id:233,name:'Castor Cake - 5kg',price:349,old:479,rating:'4.5',emoji:'🌿',stock:'In Stock',desc:'Organic manure',tag:'ORGANIC'},
-{id:234,name:'Epsom Salt - 2kg',price:199,old:279,rating:'4.6',emoji:'🧂',stock:'In Stock',desc:'Magnesium for plants',tag:''},
-{id:235,name:'Foliar Spray - 1 Litre',price:499,old:699,rating:'4.7',emoji:'🧴',stock:'In Stock',desc:'Spray on leaves',tag:'NEW'},
-{id:236,name:'Growth Promoter - 500ml',price:349,old:479,rating:'4.6',emoji:'🌱',stock:'In Stock',desc:'Fast growth',tag:''},
-{id:237,name:'Root Booster - 500ml',price:329,old:449,rating:'4.6',emoji:'🌱',stock:'In Stock',desc:'Strong roots',tag:''},
-{id:238,name:'Flowering Booster - 500ml',price:399,old:549,rating:'4.7',emoji:'🌸',stock:'In Stock',desc:'More flowers',tag:'NEW'},
-{id:239,name:'Fruit Size Increaser - 500ml',price:449,old:599,rating:'4.6',emoji:'🍎',stock:'In Stock',desc:'Bigger fruits',tag:''},
-{id:240,name:'Liquid Urea - 1 Litre',price:299,old:399,rating:'4.5',emoji:'🧴',stock:'In Stock',desc:'Nano urea liquid',tag:'NEW'},
-{id:241,name:'Nano DAP - 500ml',price:599,old:799,rating:'4.7',emoji:'🧴',stock:'In Stock',desc:'New technology DAP',tag:'NEW'},
-{id:242,name:'Nano Urea - 500ml',price:249,old:349,rating:'4.6',emoji:'🧴',stock:'In Stock',desc:'1 bottle = 1 bag urea',tag:'NEW'},
-{id:243,name:'Compost - 20kg',price:499,old:699,rating:'4.6',emoji:'♻️',stock:'In Stock',desc:'Ready compost',tag:'ORGANIC'},
-{id:244,name:'City Compost - 10kg',price:299,old:429,rating:'4.5',emoji:'♻️',stock:'In Stock',desc:'Organic compost',tag:'ORGANIC'},
-{id:245,name:'Trichoderma - 1kg',price:299,old:399,rating:'4.6',emoji:'🦠',stock:'In Stock',desc:'Bio fungicide + manure',tag:'ORGANIC'},
-{id:246,name:'Pseudomonas - 1kg',price:279,old:379,rating:'4.5',emoji:'🦠',stock:'In Stock',desc:'Bio fertilizer',tag:'ORGANIC'},
-{id:247,name:'Mycorrhiza - 500g',price:449,old:599,rating:'4.7',emoji:'🦠',stock:'In Stock',desc:'Root growth booster',tag:'NEW'},
-{id:248,name:'Azotobacter Bio Fertilizer - 1kg',price:249,old:349,rating:'4.5',emoji:'🦠',stock:'In Stock',desc:'Free nitrogen',tag:'ORGANIC'},
-{id:249,name:'PSB Bio Fertilizer - 1kg',price:229,old:329,rating:'4.5',emoji:'🦠',stock:'In Stock',desc:'Phosphorus soluble',tag:'ORGANIC'},
-{id:250,name:'Rhizobium Culture - 1kg',price:199,old:299,rating:'4.6',emoji:'🦠',stock:'In Stock',desc:'For dal crops',tag:'ORGANIC'}
-];
-
-function render(){
-  let q = (document.getElementById('searchInput').value || '').toLowerCase();
-  let sort = document.getElementById('sort').value;
-  let pr = document.getElementById('price').value;
-  let list = all.filter(p => p.name.toLowerCase().includes(q) && (!pr || (pr=='0-300' && p.price<=300) || (pr=='300-800' && p.price>300 && p.price<=800) || (pr=='800-2000' && p.price>800)));
-  if(sort=='low') list.sort((a,b)=>a.price-b.price);
-  if(sort=='high') list.sort((a,b)=>b.price-a.price);
-  document.getElementById('count').innerText = list.length + ' Products Found';
-  document.getElementById('list').innerHTML = list.map(p=>{
-    let off = Math.round((1 - p.price/p.old)*100);
-    return `<div class="cat-card">
-      ${p.tag ? `<span class="tag ${p.tag=='ORGANIC'?'tag-green':''}">${p.tag}</span>` : ''}
-      <div class="cat-emoji">${p.emoji}</div>
-      <span class="cat-badge">Fertilizer • ${p.stock}</span>
-      <h4 style="margin:8px 0">${p.name}</h4>
-      <p class="cat-desc">${p.desc}</p>
-      <p><span class="p-rating">${p.rating} ★</span> <span style="font-size:12px;color:#888">3,200+ Ratings</span></p>
-      <p class="p-price">₹${p.price} <span class="p-old">₹${p.old}</span> <span class="p-off">${off}% off</span></p>
-      <p class="p-delivery">FREE Delivery • COD Available</p>
-      <p style="margin-top:6px"><span class="phone-box">Seller: FarmerCart • 📞 9876543210</span></p>
-      <button class="btn" onclick="add(${p.id})">ADD TO CART</button>
-      <button class="btn btn-buy" onclick="buy(${p.id})">BUY NOW</button>
-    </div>`;
-  }).join('');
-}
-
-function add(id){
-  let cart = JSON.parse(localStorage.getItem('fc_cart') || '[]');
-  let p = all.find(x=>x.id==id);
-  let ex = cart.find(x=>x.id==id);
-  if(ex) ex.qty++; else cart.push({...p, cat:'Fertilizer', qty:1, phone:'9876543210'});
-  localStorage.setItem('fc_cart', JSON.stringify(cart));
-  updateCartCount();
-  alert(p.name + ' added to cart!');
-}
-function buy(id){ add(id); location.href='cart.html'; }
-function updateCartCount(){
-  let cart = JSON.parse(localStorage.getItem('fc_cart') || '[]');
-  let n = cart.reduce((a,b)=>a+b.qty,0);
-  document.getElementById('cartCount').innerText = n;
+const fertProducts = getCatalog().filter(p => p.cat === 'Fertilizer');
+function render() {
+  const q = (document.getElementById('searchInput2').value || '').trim().toLowerCase();
+  const sort = document.getElementById('sort').value;
+  const pr = document.getElementById('price').value;
+  let list = fertProducts.filter(p =>
+    p.name.toLowerCase().includes(q) &&
+    (!pr || (pr === '0-300' && p.price <= 300) || (pr === '300-800' && p.price > 300 && p.price <= 800) || (pr === '800-2000' && p.price > 800))
+  );
+  if (sort === 'low') list.sort((a, b) => a.price - b.price);
+  if (sort === 'high') list.sort((a, b) => b.price - a.price);
+  document.getElementById('count').textContent = list.length + ' Products Found';
+  document.getElementById('list').innerHTML = list.length
+    ? list.map(p => renderProductCard(p, { showFarmer: false, showContact: false })).join('')
+    : '<div class="card">No fertilizers match your filter.</div>';
 }
 render();
-updateCartCount();
 </script>
 </body>
 </html>

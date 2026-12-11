@@ -1,44 +1,133 @@
 <!DOCTYPE html>
-<html><head><title>Grocery - FarmerCart</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grocery - FarmerCart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 <body>
-<header><div class="logo" onclick="location.href='index.html'">FarmerCart<span>Fresh • Seeds • Fertilizer ★</span></div><div class="search-box"><input id="s" placeholder="Search Atta, Rice, Dal, Oil..." onkeyup="render()"><button onclick="render()">🔍</button></div><select class="lang-small"><option>🌐 EN</option><option>Hindi</option></select><button class="head-btn" onclick="location.href='login.html'">Login</button><button class="head-cart" onclick="location.href='cart.html'">🛒 Cart (<span id="cc">0</span>)</button></header>
-<nav><a href="index.html">Home</a><a href="available.html">All Products</a><a href="seeds.html">Seeds</a><a href="fertilizer.html">Fertilizer</a><a href="pesticides.html">Pesticides</a><a href="fresh-crops.html">Fresh Crops</a><a href="grocery.html" class="active">Grocery</a><a href="orders.html">My Orders</a>  <a href="help.html" class="active">Help</a></nav>
+
+<header>
+  <a href="index.html" class="logo">🌾 FarmerCart<span>Direct From Farmer</span></a>
+  <form class="search-box" onsubmit="return searchFromHeader(event)">
+    <label for="headerSearch" class="sr-only">Search products</label>
+    <input id="headerSearch" type="search" placeholder="Search Seeds, Fertilizer, Pesticides, Mango, Tomato...">
+    <button type="submit" aria-label="Search">🔍</button>
+  </form>
+  <div class="header-actions">
+    <label for="langSelect" class="sr-only">Language</label>
+    <select id="langSelect" class="lang-small" aria-label="Select Language">
+      <option value="en">🌐 EN</option>
+      <option value="hi">🌐 हिन्दी</option>
+    </select>
+    <a href="farmer-register.html" class="head-btn" data-en="Become Seller">👨‍🌾 Become Seller</a>
+    <a href="login.html" class="head-btn" data-en="Login">Login</a>
+    <a href="cart.html" class="head-cart">🛒 Cart (<span id="cartCount">0</span>)</a>
+    <button type="button" id="menuToggleBtn" class="menu-toggle" aria-expanded="false" aria-controls="mainNav" onclick="toggleNav()">☰ Menu</button>
+  </div>
+</header>
+
+<nav id="mainNav" aria-label="Main navigation">
+  <a href="index.html" data-en="Home">Home</a>
+  <a href="available.html" data-en="All Products">All Products</a>
+  <a href="seeds.html" data-en="Seeds">Seeds</a>
+  <a href="fertilizer.html" data-en="Fertilizer">Fertilizer</a>
+  <a href="pesticides.html" data-en="Pesticides">Pesticides</a>
+  <a href="fresh-crops.html" data-en="Fresh Crops">Fresh Crops</a>
+  <a href="grocery.html" class="active" aria-current="page" data-en="Grocery">Grocery</a>
+  <a href="crop.html" data-en="Crop Info">Crop Info</a>
+  <a href="farmernew.html" data-en="Farmer Products">Farmer Products</a>
+  <a href="farmer-register.html" class="nav-seller" data-en="Become Seller">👨‍🌾 Become Seller</a>
+  <a href="orders.html" data-en="My Orders">My Orders</a>
+  <a href="help.html" data-en="Help">Help</a>
+</nav>
+
 <main>
-<div class="cat-hero"><h2>🛒 Grocery - Home Essentials</h2><p>Atta, Rice, Dal, Oil, Spices, Tea, Sugar - Everything in one place, Sealed Packing, At The Right Price. Buy monthly items together.</p><span>★ Seller Only: FarmerCart | Free Delivery Above ₹499</span></div>
-<div class="cat-stats"><div><b>18+</b> Grocery Items</div><div><b>4.6★</b> Avg Rating</div><div><b>4,000+</b> Orders</div><div><b>Sealed</b> Packing</div></div>
-<div class="cat-filter"><input placeholder="Search grocery..." onkeyup="document.getElementById('s').value=this.value;render()"><select id="sort" onchange="render()"><option value="">Sort: Popularity</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select><select id="price" onchange="render()"><option value="">All Prices</option><option value="0-200">Under ₹200</option><option value="200-500">₹200 - ₹500</option></select><button class="btn-blue" onclick="location.href='cart.html'">Go to Cart →</button></div>
-<div class="cat-grid" id="list"></div>
-<div class="section-title">🛒 Monthly List - Buy Together, Save Money</div>
-<div class="cat-info"><h3>1 Month Items - Family Pack</h3><p style="line-height:1.9;margin-top:8px"><b>Atta 10kg + Rice 10kg + Dal 3kg + Oil 2L + Sugar 2kg + Tea 500g = Around ₹1,800.</b><br>Buying separately costs more. Buying together gives FREE delivery.<br><b>Combo Offer:</b> Atta + Rice + Dal Combo gives ₹150 discount.<br><b>Expiry:</b> All items have expiry more than 6 months.</p></div>
-<div class="section-title">⭐ Reviews</div>
-<div class="cat-review"><b>Neha Singh ★★★★★</b><p>"Bought monthly items together. Atta was good, roti was soft. Delivery arrived in 2 days."</p></div>
-<div class="cat-review"><b>Anjali Sharma ★★★★★</b><p>"Basmati rice fragrance was very good. Rate was cheaper than shop."</p></div>
-<div class="section-title">❓ Grocery FAQs</div>
-<div class="cat-faq"><b>Q: What is expiry?</b><p>A: All items have expiry more than 6 months. Written on packet.</p></div>
-<div class="cat-faq"><b>Q: Discount on bulk?</b><p>A: Yes, for 10kg+ contact us for wholesale rate.</p></div>
+  <section class="cat-hero">
+    <h1>🛒 Grocery - Home Essentials</h1>
+    <p>Atta, Rice, Dal, Oil, Spices, Tea, and Sugar — hygienically packed staples at farm-direct value.</p>
+    <span>★ Seller: FarmerCart | Free Delivery Above ₹499</span>
+  </section>
+
+  <div class="cat-stats">
+    <div><b>15+</b> Grocery Items</div>
+    <div><b>4.6★</b> Avg Rating</div>
+    <div><b>4,000+</b> Orders</div>
+    <div><b>Sealed</b> Packing</div>
+  </div>
+
+  <div class="cat-filter">
+    <label for="s" class="sr-only">Filter grocery items by name</label>
+    <input id="s" type="search" placeholder="Search grocery..." oninput="render()">
+    <label for="sort" class="sr-only">Sort grocery items</label>
+    <select id="sort" onchange="render()">
+      <option value="">Sort: Popularity</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+    </select>
+    <label for="price" class="sr-only">Filter grocery items by price</label>
+    <select id="price" onchange="render()">
+      <option value="">All Prices</option>
+      <option value="0-200">Under ₹200</option>
+      <option value="200-500">₹200 - ₹500</option>
+      <option value="500-2000">Above ₹500</option>
+    </select>
+    <a href="cart.html" class="btn-blue">Go to Cart →</a>
+  </div>
+
+  <div class="section-title">
+    <h2>All Grocery Items</h2>
+    <span id="count" class="section-tag">15 Products Found</span>
+  </div>
+  <div class="cat-grid" id="list"></div>
+
+  <div class="section-title"><h2>🛒 Monthly List - Buy Together, Save Money</h2></div>
+  <div class="cat-info">
+    <h3>1-Month Family Pack</h3>
+    <p style="line-height:1.9;margin-top:8px">
+      <b>Atta 10kg + Rice 10kg + Dal 3kg + Oil 2L + Sugar 2kg + Tea 500g = Around ₹1,800.</b><br>
+      Buying monthly staples together qualifies for FREE doorstep delivery.<br>
+      <b>Combo Offer:</b> Atta + Rice + Dal Combo saves ₹150–₹500.<br>
+      <b>Shelf Life:</b> Minimum 6 months remaining expiry on all sealed packs.
+    </p>
+  </div>
+
+  <div class="section-title"><h2>⭐ Reviews</h2></div>
+  <div class="cat-review"><b>Neha Singh ★★★★★</b><p>"Bought monthly items together. Atta was fresh and rotis came out soft."</p></div>
+  <div class="cat-review"><b>Anjali Sharma ★★★★★</b><p>"Basmati rice aroma was great and rate was lower than the local store."</p></div>
+
+  <div class="section-title"><h2>❓ Grocery FAQs</h2></div>
+  <div class="cat-faq"><b>Q: What is the expiry window?</b><p>A: All items are packed with more than 6 months of shelf life remaining.</p></div>
+  <div class="cat-faq"><b>Q: Are bulk discounts available?</b><p>A: Yes, contact us for wholesale rates on 10kg+ orders.</p></div>
 </main>
+
+<footer>
+  <b>FarmerCart | Direct From Farmer Seller</b><br>
+  Seeds • Fertilizer • Pesticides • Fresh Crops • Grocery • Farm Tools<br>
+  Support: 📞 <a href="tel:+919876543210">9876543210</a> • ✉️ support@farmercart.in • Greater Noida, UP
+</footer>
+
+<script src="products.js"></script>
+<script src="main.js"></script>
 <script>
-let all=[
-{id:501,name:'Atta - Whole Wheat 5kg',price:249,old:329,rating:'4.6',emoji:'🌾',stock:'In Stock',desc:'Soft roti, chakki ground',tag:'BESTSELLER'},
-{id:502,name:'Basmati Rice - 5kg',price:499,old:699,rating:'4.7',emoji:'🍚',stock:'In Stock',desc:'Long grain, fragrant',tag:'BESTSELLER'},
-{id:503,name:'Arhar Dal - 1kg',price:189,old:249,rating:'4.5',emoji:'🥘',stock:'In Stock',desc:'Yellow dal, cooks fast',tag:''},
-{id:504,name:'Mustard Oil - 1 Litre',price:199,old:259,rating:'4.6',emoji:'🫙',stock:'In Stock',desc:'Kacchi ghani, strong',tag:''},
-{id:505,name:'Chana Dal - 1kg',price:129,old:169,rating:'4.5',emoji:'🥘',stock:'In Stock',desc:'Desi chana dal',tag:''},
-{id:506,name:'Sugar - 2kg',price:99,old:129,rating:'4.5',emoji:'🍬',stock:'In Stock',desc:'White sugar, sweet',tag:''},
-{id:507,name:'Tea Powder - 250g',price:149,old:199,rating:'4.6',emoji:'🍵',stock:'In Stock',desc:'Strong tea, Assam',tag:''},
-{id:508,name:'Haldi + Masala Combo',price:299,old:399,rating:'4.7',emoji:'🧂',stock:'In Stock',desc:'Haldi, Chilli, Coriander combo',tag:'COMBO'},
-{id:509,name:'Atta - 10kg Family Pack',price:479,old:649,rating:'4.7',emoji:'🌾',stock:'In Stock',desc:'Big pack, cheaper',tag:'COMBO'},
-{id:510,name:'Rice - Sona Masoori 5kg',price:399,old:549,rating:'4.6',emoji:'🍚',stock:'In Stock',desc:'Daily rice',tag:''},
-{id:511,name:'Moong Dal - 1kg',price:169,old:229,rating:'4.5',emoji:'🥘',stock:'In Stock',desc:'Green moong dal',tag:''},
-{id:512,name:'Masoor Dal - 1kg',price:149,old:199,rating:'4.5',emoji:'🥘',stock:'In Stock',desc:'Red masoor',tag:''},
-{id:513,name:'Refined Oil - 1 Litre',price:149,old:189,rating:'4.4',emoji:'🫙',stock:'In Stock',desc:'Light oil, daily use',tag:''},
-{id:514,name:'Ghee - Desi 500ml',price:349,old:449,rating:'4.8',emoji:'🧈',stock:'In Stock',desc:'Desi ghee, fragrant',tag:'PREMIUM'},
-{id:518,name:'Monthly Combo - Atta+Rice+Dal+Oil',price:1199,old:1699,rating:'4.8',emoji:'🎁',stock:'In Stock',desc:'Monthly combo, save ₹500',tag:'COMBO'}
-];
-function render(){let q=(document.getElementById('s').value||'').toLowerCase(); let sort=document.getElementById('sort').value; let pr=document.getElementById('price').value; let list=all.filter(p=>p.name.toLowerCase().includes(q) && (!pr || (pr=='0-200'&&p.price<=200) || (pr=='200-500'&&p.price>200))); if(sort=='low') list.sort((a,b)=>a.price-b.price); if(sort=='high') list.sort((a,b)=>b.price-a.price); document.getElementById('list').innerHTML=list.map(p=>{let off=Math.round((1-p.price/p.old)*100); return `<div class="cat-card">${p.tag?`<span class="tag">${p.tag}</span>`:''}<div class="cat-emoji">${p.emoji}</div><span class="cat-badge">Grocery • ${p.stock}</span><h4 style="margin:8px 0">${p.name}</h4><p class="cat-desc">${p.desc}</p><p><span class="p-rating">${p.rating} ★</span> 4,000+ Ratings</p><p class="p-price">₹${p.price} <span class="p-old">₹${p.old}</span> <span class="p-off">${off}% off</span></p><p class="p-delivery">FREE Delivery • COD Available</p><p class="phone-box">Seller: FarmerCart</p><br><button class="btn" onclick="add(${p.id})">ADD TO CART</button><button class="btn btn-buy" onclick="buy(${p.id})">BUY NOW</button></div>`}).join('');}
-function add(id){let cart=JSON.parse(localStorage.getItem('fc_cart')||'[]'); let p=all.find(x=>x.id==id); let ex=cart.find(x=>x.id==id); if(ex) ex.qty++; else cart.push({...p,cat:'Grocery',qty:1}); localStorage.setItem('fc_cart',JSON.stringify(cart)); document.getElementById('cc').innerText=cart.length; alert(p.name+' added to cart!');}
-function buy(id){add(id); location.href='cart.html';}
-render(); document.getElementById('cc').innerText=JSON.parse(localStorage.getItem('fc_cart')||'[]').length;
+const groceryProducts = getCatalog().filter(p => p.cat === 'Grocery');
+function render() {
+  const q = (document.getElementById('s').value || '').trim().toLowerCase();
+  const sort = document.getElementById('sort').value;
+  const pr = document.getElementById('price').value;
+  let list = groceryProducts.filter(p =>
+    p.name.toLowerCase().includes(q) &&
+    (!pr || (pr === '0-200' && p.price <= 200) || (pr === '200-500' && p.price > 200 && p.price <= 500) || (pr === '500-2000' && p.price > 500))
+  );
+  if (sort === 'low') list.sort((a, b) => a.price - b.price);
+  if (sort === 'high') list.sort((a, b) => b.price - a.price);
+  document.getElementById('count').textContent = list.length + ' Products Found';
+  document.getElementById('list').innerHTML = list.length
+    ? list.map(p => renderProductCard(p, { showFarmer: false, showContact: false })).join('')
+    : '<div class="card">No grocery items match your filter.</div>';
+}
+render();
 </script>
-<footer><b>FarmerCart | Seller Only: FarmerCart</b></footer>
-</body></html>
+</body>
+</html>

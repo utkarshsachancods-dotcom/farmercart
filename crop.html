@@ -1,27 +1,97 @@
 <!DOCTYPE html>
-<html><head><title>Add Product - FarmerCart</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop Info &amp; Sowing Guide - FarmerCart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 <body>
-<header><div class="logo" onclick="location.href='index.html'">FarmerCart<span></span></div><button class="head-btn" onclick="location.href='farmernew.html'">Dashboard</button></header>
+
+<header>
+  <a href="index.html" class="logo">🌾 FarmerCart<span>Direct From Farmer</span></a>
+  <form class="search-box" onsubmit="return searchFromHeader(event)">
+    <label for="headerSearch" class="sr-only">Search products</label>
+    <input id="headerSearch" type="search" placeholder="Search Seeds, Fertilizer, Pesticides, Mango, Tomato...">
+    <button type="submit" aria-label="Search">🔍</button>
+  </form>
+  <div class="header-actions">
+    <label for="langSelect" class="sr-only">Language</label>
+    <select id="langSelect" class="lang-small" aria-label="Select Language">
+      <option value="en">🌐 EN</option>
+      <option value="hi">🌐 हिन्दी</option>
+    </select>
+    <a href="farmer-register.html" class="head-btn" data-en="Become Seller">👨‍🌾 Become Seller</a>
+    <a href="login.html" class="head-btn" data-en="Login">Login</a>
+    <a href="cart.html" class="head-cart">🛒 Cart (<span id="cartCount">0</span>)</a>
+    <button type="button" id="menuToggleBtn" class="menu-toggle" aria-expanded="false" aria-controls="mainNav" onclick="toggleNav()">☰ Menu</button>
+  </div>
+</header>
+
+<nav id="mainNav" aria-label="Main navigation">
+  <a href="index.html" data-en="Home">Home</a>
+  <a href="available.html" data-en="All Products">All Products</a>
+  <a href="seeds.html" data-en="Seeds">Seeds</a>
+  <a href="fertilizer.html" data-en="Fertilizer">Fertilizer</a>
+  <a href="pesticides.html" data-en="Pesticides">Pesticides</a>
+  <a href="fresh-crops.html" data-en="Fresh Crops">Fresh Crops</a>
+  <a href="grocery.html" data-en="Grocery">Grocery</a>
+  <a href="crop.html" class="active" aria-current="page" data-en="Crop Info">Crop Info</a>
+  <a href="farmernew.html" data-en="Farmer Products">Farmer Products</a>
+  <a href="farmer-register.html" class="nav-seller" data-en="Become Seller">👨‍🌾 Become Seller</a>
+  <a href="orders.html" data-en="My Orders">My Orders</a>
+  <a href="help.html" data-en="Help">Help</a>
+</nav>
+
 <main>
-<h2>Add Product</h2>
-<p> - Seeds, Fertilizer, Pesticide, Fresh Crop, Grocery.</p>
-<form onsubmit="addProduct(event)" class="card">
-<label>Category *</label><select id="pCat"><option>Seed</option><option>Fertilizer</option><option>Pesticide</option><option>Fresh</option><option>Grocery</option></select>
-<label>Product Name *</label><input id="pName" placeholder="e.g. Urea Fertilizer 45kg, Tomato Seeds 100g" required>
-<div class="row"><div><label>Price (Rs.) *</label><input id="pPrice" type="number" placeholder="e.g. 299" required></div><div><label>MRP / Old Price</label><input id="pOld" type="number" placeholder="e.g. 399"></div></div>
-<label>Emoji</label><select id="pEmoji"><option>🌱</option><option>🧪</option><option>🛡️</option><option>🥭</option><option>🍅</option><option>🥔</option><option>🍚</option><option>🧰</option></select>
-<br><button class="btn btn-buy" type="submit">ADD PRODUCT - LIST NOW</button>
-</form>
+  <section class="cat-hero">
+    <h1>🌾 Crop Info &amp; Seasonal Sowing Guide</h1>
+    <p>Practical sowing calendars, seed rate per acre, fertilizer schedules, and pest care for Kharif, Rabi, and Zaid crops.</p>
+    <span>★ Farmer Knowledge Hub • Free Guidance</span>
+  </section>
+
+  <section class="features">
+    <article class="card">
+      <h3>🌧️ Kharif Season (June – October)</h3>
+      <p><b>Main Crops:</b> Paddy, Maize, Bajra, Jowar, Cotton, Soybean, Groundnut.</p>
+      <p style="margin-top:8px"><b>Tip:</b> Prepare nursery beds in June, use Trichoderma seed treatment, and ensure proper field drainage during heavy monsoon rain.</p>
+    </article>
+    <article class="card">
+      <h3>❄️ Rabi Season (October – March)</h3>
+      <p><b>Main Crops:</b> Wheat (HD 2967), Mustard, Gram (Chana), Potato, Onion, Peas.</p>
+      <p style="margin-top:8px"><b>Tip:</b> Apply basal DAP + Potash before sowing. Give first irrigation (CRI stage) around 21 days after wheat sowing.</p>
+    </article>
+    <article class="card">
+      <h3>☀️ Zaid Season (March – June)</h3>
+      <p><b>Main Crops:</b> Watermelon, Muskmelon, Cucumber, Bitter Gourd, Moong Dal.</p>
+      <p style="margin-top:8px"><b>Tip:</b> Irrigate early morning or evening to reduce evaporation, and spray Neem Oil after 4 PM to protect from summer pests.</p>
+    </article>
+  </section>
+
+  <section class="cat-info">
+    <h2>Seed Rate &amp; Harvest Timeline Quick Reference</h2>
+    <p style="line-height:1.9;margin-top:10px">
+      <b>Wheat (HD 2967):</b> ~40 kg seed/acre • Sow in Nov • Harvest in April.<br>
+      <b>Paddy (Dhan):</b> ~12 kg seed/acre • Nursery in June–July • Harvest in Oct–Nov.<br>
+      <b>Tomato (Hybrid):</b> ~100 g seed/acre • First harvest in 60–70 days.<br>
+      <b>Onion:</b> ~500 g seed/acre • Sow Oct–Nov • Harvest in April–May.<br>
+      <b>Mustard:</b> ~2 kg seed/acre • Sow in Oct • Harvest in Feb–March.
+    </p>
+    <div class="banner-actions">
+      <a href="seeds.html" class="btn-buy">Browse Certified Seeds →</a>
+      <a href="fertilizer.html" class="btn">Browse Fertilizers →</a>
+      <a href="pesticides.html" class="btn-outline">Crop Protection →</a>
+    </div>
+  </section>
 </main>
-<script>
 
+<footer>
+  <b>FarmerCart | Direct From Farmer Seller</b><br>
+  Seeds • Fertilizer • Pesticides • Fresh Crops • Grocery • Farm Tools<br>
+  Support: 📞 <a href="tel:+919876543210">9876543210</a> • ✉️ support@farmercart.in • Greater Noida, UP
+</footer>
 
-function addProduct(e){e.preventDefault();
-let products=JSON.parse(localStorage.getItem('fc_products')||'[]');
-let p={id:Date.now(),cat:document.getElementById('pCat').value,name:document.getElementById('pName').value,price:Number(document.getElementById('pPrice').value),old:Number(document.getElementById('pOld').value||document.getElementById('pPrice').value*1.4),rating:'4.5',emoji:document.getElementById('pEmoji').value,seller:'FarmerCart',stock:'In Stock'};
-products.unshift(p); localStorage.setItem('fc_products',JSON.stringify(products));
-alert('Product Added! Now it will show in Home and All Products.');
-location.href='farmernew.html';}
-</script>
-<footer><b>FarmerCart Owner Only</b></footer>
-</body></html>
+<script src="products.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

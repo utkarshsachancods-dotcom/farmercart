@@ -1,79 +1,157 @@
 <!DOCTYPE html>
-<html><head><title>FarmerCart - Seeds, Fertilizer, Pesticides & Fresh Crops</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmerCart - Seeds, Fertilizer, Pesticides &amp; Fresh Crops</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 <body>
 
-<header><div class="logo" onclick="location.href='index.html'">FarmerCart<span>Fresh • Seeds • Fertilizer ★</span></div><div class="search-box"><input id="homeSearch" placeholder="Search for Seeds, Fertilizer, Pesticide, Mango, Tomato..." onkeyup="if(event.key=='Enter') searchHome()"><button onclick="searchHome()">🔍</button></div><select class="lang-small"><option>🌐 EN</option><option>Hindi</option><option>Bengali</option><option>Telugu</option><option>Tamil</option><option>Marathi</option></select><button class="head-btn" onclick="location.href='farmer-register.html'">👨‍🌾 Become Seller</button><button class="head-btn" onclick="location.href='login.html'">Login</button><button class="head-cart" onclick="location.href='cart.html'">🛒 Cart (<span id="cartCount">0</span>)</button><button class="head-cart" onclick="location.href='orders.html'">My Orders</button></header>
-<nav><a href="index.html" class="active">Home</a><a href="available.html">All Products</a><a href="seeds.html">Seeds</a><a href="fertilizer.html">Fertilizer</a><a href="pesticides.html">Pesticides</a><a href="fresh-crops.html">Fresh Crops</a><a href="grocery.html">Grocery</a><a href="orders.html">My Orders</a><a href="farmer-register.html" style="color:#ff9800">👨‍🌾 Sell On FarmerCart</a>  <a href="help.html" class="active">Help</a></nav>
+<header>
+  <a href="index.html" class="logo">🌾 FarmerCart<span>Direct From Farmer</span></a>
+  <form class="search-box" onsubmit="return searchFromHeader(event)">
+    <label for="headerSearch" class="sr-only">Search products</label>
+    <input id="headerSearch" type="search" placeholder="Search Seeds, Fertilizer, Pesticides, Mango, Tomato...">
+    <button type="submit" aria-label="Search">🔍</button>
+  </form>
+  <div class="header-actions">
+    <label for="langSelect" class="sr-only">Language</label>
+    <select id="langSelect" class="lang-small" aria-label="Select Language">
+      <option value="en">🌐 EN</option>
+      <option value="hi">🌐 हिन्दी</option>
+    </select>
+    <a href="farmer-register.html" class="head-btn" data-en="Become Seller">👨‍🌾 Become Seller</a>
+    <a href="login.html" class="head-btn" data-en="Login">Login</a>
+    <a href="cart.html" class="head-cart">🛒 Cart (<span id="cartCount">0</span>)</a>
+    <button type="button" id="menuToggleBtn" class="menu-toggle" aria-expanded="false" aria-controls="mainNav" onclick="toggleNav()">☰ Menu</button>
+  </div>
+</header>
 
+<nav id="mainNav" aria-label="Main navigation">
+  <a href="index.html" class="active" aria-current="page" data-en="Home">Home</a>
+  <a href="available.html" data-en="All Products">All Products</a>
+  <a href="seeds.html" data-en="Seeds">Seeds</a>
+  <a href="fertilizer.html" data-en="Fertilizer">Fertilizer</a>
+  <a href="pesticides.html" data-en="Pesticides">Pesticides</a>
+  <a href="fresh-crops.html" data-en="Fresh Crops">Fresh Crops</a>
+  <a href="grocery.html" data-en="Grocery">Grocery</a>
+  <a href="crop.html" data-en="Crop Info">Crop Info</a>
+  <a href="farmernew.html" data-en="Farmer Products">Farmer Products</a>
+  <a href="farmer-register.html" class="nav-seller" data-en="Become Seller">👨‍🌾 Become Seller</a>
+  <a href="orders.html" data-en="My Orders">My Orders</a>
+  <a href="help.html" data-en="Help">Help</a>
+</nav>
 
 <main>
+  <section class="banner">
+    <h1 data-en="FarmerCart Big Sale - Up to 45% Off" data-hi="FarmerCart महा बचत सेल - 45% तक की छूट">FarmerCart Big Sale - Up to 45% Off</h1>
+    <p>Seeds • Fertilizer • Pesticides • Fresh Crops - Direct From Farmer. Free Delivery Above ₹499.</p>
+    <div class="banner-actions">
+      <a href="available.html" class="btn-hero-primary">SHOP NOW →</a>
+      <a href="farmer-register.html" class="btn-hero-secondary">👨‍🌾 Register As Farmer Seller</a>
+    </div>
+  </section>
 
-<div class="banner"><h2>FarmerCart Big Sale - Up to 45% Off</h2><p>Seeds • Fertilizer • Pesticides • Fresh Crops - Direct From Farmer. Free Delivery Above ₹499.</p><br><button class="btn btn-buy" onclick="location.href='available.html'">SHOP NOW →</button><button class="btn" onclick="location.href='farmer-register.html'">👨‍🌾 Register As Farmer Seller</button></div>
-<div class="section-title"><span>Top Categories</span><span style="color:#2e7d32;font-size:13px;cursor:pointer" onclick="location.href='available.html'">VIEW ALL →</span></div>
-<div class="grid">
-<div class="p-card" onclick="location.href='seeds.html'"><div class="p-img">🌱</div><h4>Seeds</h4><p>From ₹49</p><p class="p-delivery">Tomato, Wheat, Paddy Seeds</p></div>
-<div class="p-card" onclick="location.href='fertilizer.html'"><div class="p-img">🧪</div><h4>Fertilizer</h4><p>From ₹299</p><p class="p-delivery">Urea, DAP, NPK, Potash</p></div>
-<div class="p-card" onclick="location.href='pesticides.html'"><div class="p-img">🛡️</div><h4>Pesticides</h4><p>From ₹199</p><p class="p-delivery">Neem, Insecticide, Fungicide</p></div>
-<div class="p-card" onclick="location.href='fresh-crops.html'"><div class="p-img">🥭</div><h4>Fresh Crops</h4><p>From ₹18/kg</p><p class="p-delivery">Mango, Tomato, Potato</p></div>
-<div class="p-card" onclick="location.href='grocery.html'"><div class="p-img">🛒</div><h4>Grocery</h4><p>From ₹99</p><p class="p-delivery">Atta, Rice, Dal, Oil</p></div>
-<div class="p-card" onclick="location.href='available.html'"><div class="p-img">🧰</div><h4>Tools</h4><p>From ₹149</p><p class="p-delivery">Spray Pump, Tools</p></div>
-</div>
-<div class="section-title"><span>Deals of the Day - Direct From Farmer</span><span style="color:#2e7d32;font-size:13px">GRAB OR GONE</span></div>
-<div class="grid" id="homeGrid"></div>
-<div class="section-title"><span>Why FarmerCart?</span></div>
-<div class="features">
-  <div class="card"><b>1. Direct From Farmer Seller</b><p>Every product will have the farmer's number below it. You can directly call or WhatsApp to discuss the price, quantity, and delivery.</p></div>
-  <div class="card"><b>2. Farmer Can Register As Seller</b><p>Any farmer can register as a seller by entering their name, mobile number, and village, and add their own products.</p></div>
-  <div class="card"><b>3. Live Tracking </b><p>Ordered → Packed → Shipped → Out for Delivery → Delivered. Every step is visible in Orders.</p></div>
-  <div class="card"><b>4. COD / UPI / Card + Direct Contact</b><p>Order through the cart if you want, or call/WhatsApp the farmer directly if you prefer.</p></div>
-</div>
+  <section aria-labelledby="catHeading">
+    <div class="section-title">
+      <h2 id="catHeading" data-en="Top Categories">Top Categories</h2>
+      <a href="available.html" class="section-link">VIEW ALL →</a>
+    </div>
+    <div class="grid-categories">
+      <a href="seeds.html" class="p-card category-link">
+        <div class="p-media"><img src="images/seeds.svg" alt="Seeds category" class="p-thumb" width="92" height="92"></div>
+        <h3>Seeds</h3>
+        <p class="p-price">From ₹79</p>
+        <p class="p-delivery">Tomato, Wheat, Paddy Seeds</p>
+      </a>
+      <a href="fertilizer.html" class="p-card category-link">
+        <div class="p-media"><img src="images/fertilizer.svg" alt="Fertilizer category" class="p-thumb" width="92" height="92"></div>
+        <h3>Fertilizer</h3>
+        <p class="p-price">From ₹199</p>
+        <p class="p-delivery">Urea, DAP, NPK, Potash</p>
+      </a>
+      <a href="pesticides.html" class="p-card category-link">
+        <div class="p-media"><img src="images/pesticides.svg" alt="Pesticides category" class="p-thumb" width="92" height="92"></div>
+        <h3>Pesticides</h3>
+        <p class="p-price">From ₹149</p>
+        <p class="p-delivery">Neem, Insecticide, Fungicide</p>
+      </a>
+      <a href="fresh-crops.html" class="p-card category-link">
+        <div class="p-media"><img src="images/fresh-crops.svg" alt="Fresh Crops category" class="p-thumb" width="92" height="92"></div>
+        <h3>Fresh Crops</h3>
+        <p class="p-price">From ₹15/kg</p>
+        <p class="p-delivery">Mango, Tomato, Potato</p>
+      </a>
+      <a href="grocery.html" class="p-card category-link">
+        <div class="p-media"><img src="images/grocery.svg" alt="Grocery category" class="p-thumb" width="92" height="92"></div>
+        <h3>Grocery</h3>
+        <p class="p-price">From ₹99</p>
+        <p class="p-delivery">Atta, Rice, Dal, Oil</p>
+      </a>
+      <a href="available.html?cat=Tools" class="p-card category-link">
+        <div class="p-media"><img src="images/tools.svg" alt="Farm Tools category" class="p-thumb" width="92" height="92"></div>
+        <h3>Tools</h3>
+        <p class="p-price">From ₹149</p>
+        <p class="p-delivery">Spray Pump, Farming Tools</p>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="dealsHeading">
+    <div class="section-title">
+      <h2 id="dealsHeading" data-en="Deals of the Day - Direct From Farmer">Deals of the Day - Direct From Farmer</h2>
+      <span class="section-tag">GRAB OR GONE</span>
+    </div>
+    <div class="grid" id="homeGrid"></div>
+  </section>
+
+  <section aria-labelledby="whyHeading">
+    <div class="section-title">
+      <h2 id="whyHeading" data-en="Why FarmerCart?">Why FarmerCart?</h2>
+    </div>
+    <div class="features">
+      <div class="card">
+        <h3>1. Direct From Farmer Seller</h3>
+        <p>Every product shows the farmer's contact number. You can call or WhatsApp directly to discuss price, quantity, and delivery.</p>
+      </div>
+      <div class="card">
+        <h3>2. Farmers Can Register As Sellers</h3>
+        <p>Any farmer can register as a seller with their name, mobile number, and village, then list their own products.</p>
+      </div>
+      <div class="card">
+        <h3>3. Live Order Tracking</h3>
+        <p>Ordered → Packed → Shipped → Out for Delivery → Delivered. Every step is visible on the My Orders page.</p>
+      </div>
+      <div class="card">
+        <h3>4. COD / UPI / Card + Direct Contact</h3>
+        <p>Order online through the cart for doorstep delivery, or call/WhatsApp the farmer directly if you prefer.</p>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <b>FarmerCart | Direct From Farmer Seller</b><br>
+  Seeds • Fertilizer • Pesticides • Fresh Crops • Grocery • Farm Tools<br>
+  Support: 📞 <a href="tel:+919876543210">9876543210</a> • ✉️ support@farmercart.in • Greater Noida, UP
+</footer>
+
+<script src="products.js"></script>
+<script src="main.js"></script>
 <script>
-let products = JSON.parse(localStorage.getItem('fc_products')||'null') || [
-{id:1,cat:'Seed',name:'Tomato Seeds - Hybrid (100g)',price:149,old:249,rating:'4.6',emoji:'🌱',seller:'FarmerCart',farmer:'Ram Singh',mobile:'9000000001',village:'Greater Noida',stock:'In Stock'},
-{id:2,cat:'Seed',name:'Wheat Seeds - HD 2967 (5kg)',price:349,old:499,rating:'4.7',emoji:'🌾',seller:'FarmerCart',farmer:'Mohan Yadav',mobile:'9000000002',village:'Dadri',stock:'In Stock'},
-{id:3,cat:'Fertilizer',name:'Urea Fertilizer - 45kg Bag',price:299,old:399,rating:'4.6',emoji:'🧪',seller:'FarmerCart',farmer:'Suresh Kumar',mobile:'9000000003',village:'Jewar',stock:'In Stock'},
-{id:4,cat:'Fertilizer',name:'DAP Fertilizer - 50kg Bag',price:1299,old:1599,rating:'4.8',emoji:'🧪',seller:'FarmerCart',farmer:'Ram Singh',mobile:'9000000001',village:'Greater Noida',stock:'In Stock'},
-{id:5,cat:'Pesticide',name:'Neem Oil Pesticide - 1 Litre',price:299,old:449,rating:'4.6',emoji:'🛡️',seller:'FarmerCart',farmer:'Ramesh Patel',mobile:'9000000004',village:'Sikandrabad',stock:'In Stock'},
-{id:6,cat:'Pesticide',name:'Fungicide - Saaf 500g',price:349,old:499,rating:'4.7',emoji:'🛡️',seller:'FarmerCart',farmer:'Mohan Yadav',mobile:'9000000002',village:'Dadri',stock:'In Stock'},
-{id:7,cat:'Fresh',name:'Mango (Dussehri) - 1kg',price:60,old:99,rating:'4.6',emoji:'🥭',seller:'FarmerCart',farmer:'Ram Singh',mobile:'9000000001',village:'Greater Noida',stock:'300 kg'},
-{id:8,cat:'Fresh',name:'Tomato - 1kg',price:22,old:35,rating:'4.4',emoji:'🍅',seller:'FarmerCart',farmer:'Suresh Kumar',mobile:'9000000003',village:'Jewar',stock:'150 kg'},
-{id:9,cat:'Grocery',name:'Atta - Whole Wheat 5kg',price:249,old:329,rating:'4.6',emoji:'🌾',seller:'FarmerCart',farmer:'Ramesh Patel',mobile:'9000000004',village:'Sikandrabad',stock:'In Stock'},
-{id:10,cat:'Grocery',name:'Basmati Rice - 5kg',price:499,old:699,rating:'4.7',emoji:'🍚',seller:'FarmerCart',farmer:'Mohan Yadav',mobile:'9000000002',village:'Dadri',stock:'In Stock'}
-];
-// Farmer ne jo naye products add kiye hain, unko bhi dikhao
-let farmerProducts = JSON.parse(localStorage.getItem('fc_farmer_products')||'[]');
-let allProducts = [...farmerProducts, ...products];
-localStorage.setItem('fc_products',JSON.stringify(products));
-function renderHome(){
-  let g=document.getElementById('homeGrid'); g.innerHTML='';
-  allProducts.forEach(p=>{
-    let off=Math.round((1-p.price/p.old)*100);
-    let waMsg = encodeURIComponent('Hello '+p.farmer+', I saw your product "'+p.name+'" on FarmerCart for Rs '+p.price+'. I want to discuss price, quantity and delivery.');
-    g.innerHTML+=`<div class="p-card">
-      <div class="p-img">${p.emoji}</div>
-      <h4>${p.name}</h4>
-      <p><span class="p-rating">${p.rating} ★</span> <span style="color:#878787;font-size:11px">2,341 Ratings</span></p>
-      <p class="p-price">₹${p.price} <span class="p-old">₹${p.old}</span> <span class="p-off">${off}% off</span></p>
-      <p class="p-seller">Seller: ${p.seller} • ${p.stock}</p>
-      <div style="background:#e8f5e9;padding:8px;border-radius:8px;margin:6px 0;font-size:12px">
-        👨‍🌾 Farmer: <b>${p.farmer}</b><br>📍 ${p.village} • 📞 ${p.mobile}
-      </div>
-      <p class="p-delivery">FREE Delivery • COD Available</p>
-      <button class="btn" onclick="addToCart(${p.id})">ADD TO CART</button>
-      <button class="btn btn-buy" onclick="buyNow(${p.id})">BUY NOW</button>
-      <div style="display:flex;gap:6px;margin-top:6px">
-        <a href="tel:+91${p.mobile}" style="flex:1;text-align:center;background:#1976d2;color:#fff;padding:9px;border-radius:6px;text-decoration:none;font-weight:bold;font-size:13px">📞 CALL FARMER</a>
-        <a href="https://wa.me/91${p.mobile}?text=${waMsg}" target="_blank" style="flex:1;text-align:center;background:#25D366;color:#fff;padding:9px;border-radius:6px;text-decoration:none;font-weight:bold;font-size:13px">💬 WHATSAPP</a>
-      </div>
-    </div>`;
-  });
+function renderHome() {
+  const catalog = getCatalog();
+  const farmerProducts = JSON.parse(localStorage.getItem('fc_farmer_products') || '[]');
+  const dealIds = window.FEATURED_DEAL_IDS || [];
+  let deals = dealIds.map(id => catalog.find(p => p.id === id)).filter(Boolean);
+  if (farmerProducts.length > 0) {
+    deals = [...farmerProducts, ...deals].slice(0, 12);
+  }
+  const grid = document.getElementById('homeGrid');
+  grid.innerHTML = deals.map(p => renderProductCard(p, { showFarmer: true, showContact: true })).join('');
 }
-function addToCart(id){let cart=JSON.parse(localStorage.getItem('fc_cart')||'[]'); let p=allProducts.find(x=>x.id==id); let ex=cart.find(x=>x.id==id); if(ex) ex.qty++; else cart.push({...p,qty:1}); localStorage.setItem('fc_cart',JSON.stringify(cart)); updateCount(); alert(p.name+' added to cart!');}
-function buyNow(id){addToCart(id); location.href='cart.html';}
-function updateCount(){document.getElementById('cartCount').innerText=JSON.parse(localStorage.getItem('fc_cart')||'[]').length;}
-function searchHome(){localStorage.setItem('fc_search',document.getElementById('homeSearch').value); location.href='available.html';}
-renderHome(); updateCount();
+renderHome();
 </script>
-<footer><b>FarmerCart | Direct From Farmer Seller</b><p>Seeds | Fertilizer | Pesticides | Fresh Crops | Grocery | Tools</p></footer>
-</body></html>
+</body>
+</html>

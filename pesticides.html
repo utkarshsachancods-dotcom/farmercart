@@ -1,48 +1,147 @@
 <!DOCTYPE html>
-<html><head><title>Pesticides - FarmerCart</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesticides - FarmerCart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 <body>
-<header><div class="logo" onclick="location.href='index.html'">FarmerCart<span>Fresh • Seeds • Fertilizer ★</span></div><div class="search-box"><input id="s" placeholder="Search Pesticide - Neem, Insecticide..." onkeyup="render()"><button onclick="render()">🔍</button></div><select class="lang-small"><option>🌐 EN</option><option>Hindi</option></select><button class="head-btn" onclick="location.href='login.html'">Login</button><button class="head-cart" onclick="location.href='cart.html'">🛒 Cart (<span id="cc">0</span>)</button></header>
-<nav><a href="index.html">Home</a><a href="available.html">All Products</a><a href="seeds.html">Seeds</a><a href="fertilizer.html">Fertilizer</a><a href="pesticides.html" class="active">Pesticides</a><a href="fresh-crops.html">Fresh Crops</a><a href="grocery.html">Grocery</a><a href="orders.html">My Orders</a>  <a href="help.html" class="active">Help</a></nav>
+
+<header>
+  <a href="index.html" class="logo">🌾 FarmerCart<span>Direct From Farmer</span></a>
+  <form class="search-box" onsubmit="return searchFromHeader(event)">
+    <label for="headerSearch" class="sr-only">Search products</label>
+    <input id="headerSearch" type="search" placeholder="Search Seeds, Fertilizer, Pesticides, Mango, Tomato...">
+    <button type="submit" aria-label="Search">🔍</button>
+  </form>
+  <div class="header-actions">
+    <label for="langSelect" class="sr-only">Language</label>
+    <select id="langSelect" class="lang-small" aria-label="Select Language">
+      <option value="en">🌐 EN</option>
+      <option value="hi">🌐 हिन्दी</option>
+    </select>
+    <a href="farmer-register.html" class="head-btn" data-en="Become Seller">👨‍🌾 Become Seller</a>
+    <a href="login.html" class="head-btn" data-en="Login">Login</a>
+    <a href="cart.html" class="head-cart">🛒 Cart (<span id="cartCount">0</span>)</a>
+    <button type="button" id="menuToggleBtn" class="menu-toggle" aria-expanded="false" aria-controls="mainNav" onclick="toggleNav()">☰ Menu</button>
+  </div>
+</header>
+
+<nav id="mainNav" aria-label="Main navigation">
+  <a href="index.html" data-en="Home">Home</a>
+  <a href="available.html" data-en="All Products">All Products</a>
+  <a href="seeds.html" data-en="Seeds">Seeds</a>
+  <a href="fertilizer.html" data-en="Fertilizer">Fertilizer</a>
+  <a href="pesticides.html" class="active" aria-current="page" data-en="Pesticides">Pesticides</a>
+  <a href="fresh-crops.html" data-en="Fresh Crops">Fresh Crops</a>
+  <a href="grocery.html" data-en="Grocery">Grocery</a>
+  <a href="crop.html" data-en="Crop Info">Crop Info</a>
+  <a href="farmernew.html" data-en="Farmer Products">Farmer Products</a>
+  <a href="farmer-register.html" class="nav-seller" data-en="Become Seller">👨‍🌾 Become Seller</a>
+  <a href="orders.html" data-en="My Orders">My Orders</a>
+  <a href="help.html" data-en="Help">Help</a>
+</nav>
+
 <main>
-<div class="cat-hero"><h2>🛡️ Pesticides - Crop Protection</h2><p>Complete protection for your crops. Neem Oil, Insecticide, Fungicide, Herbicide. Control insects, fungus, weeds and termites. Protect your crop and increase your yield.</p><span>★ Seller Only: FarmerCart | Free Delivery Above ₹499</span></div>
-<div class="cat-stats"><div><b>18+</b> Pesticides</div><div><b>4.5★</b> Average Rating</div><div><b>2,800+</b> Farmers Bought</div><div><b>Safe</b> & Tested</div></div>
-<div class="cat-filter"><input placeholder="Search pesticide..." onkeyup="document.getElementById('s').value=this.value;render()"><select id="sort" onchange="render()"><option value="">Sort: Popularity</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select><select id="price" onchange="render()"><option value="">All Prices</option><option value="0-300">Under ₹300</option><option value="300-600">₹300 - ₹600</option></select><button class="btn-blue" onclick="location.href='cart.html'">Go to Cart →</button></div>
-<div class="cat-grid" id="list"></div>
-<div class="section-title">🛡️ Pesticide Guide - Which Medicine For Which Problem?</div>
-<div class="cat-info"><h3>If Insects Have Attacked Your Crop?</h3><p style="line-height:1.9;margin-top:8px"><b>Green Caterpillar:</b> Imidacloprid or Neem Oil - 2ml per litre of water.<br><b>Aphid:</b> Dimethoate - Spray under the leaves.<br><b>Whitefly:</b> Acetamiprid - Spray early in the morning.<br><b>Fungus / Blight:</b> Saaf Fungicide - 2g per litre.<br><b>Weed:</b> Herbicide - Use before or after sowing, as written on the packet.<br><b>Termite:</b> Chlorpyrifos - Apply near the roots.</p></div>
-<div class="cat-info"><h3>⚠️ Safety - Very Important</h3><p style="line-height:1.9;margin-top:8px">1. Always wear a mask, gloves and glasses while spraying.<br>2. Do not spray in strong sunlight. Spray after 4 PM.<br>3. Do not spray against the wind.<br>4. After spraying, wash hands and face and change clothes.<br>5. Keep away from children and animals.<br>6. Do not harvest vegetables for 7 days after spraying.</p></div>
-<div class="section-title">⭐ Farmer Reviews</div>
-<div class="cat-review"><b>Priya Singh - Itaunja ★★★★★</b><p>"Bought Neem Oil, cabbage insects were gone in 2 days. It is organic, so I was not worried."</p></div>
-<div class="cat-review"><b>Vikash Yadav ★★★★☆</b><p>"Saaf Fungicide is very good. Tomato blight stopped completely."</p></div>
-<div class="section-title">❓ Pesticide FAQs</div>
-<div class="cat-faq"><b>Q: In how many days will the medicine work?</b><p>A: Insects will start dying in 2-3 days. Full effect in 7 days.</p></div>
-<div class="cat-faq"><b>Q: Do you have organic medicine?</b><p>A: Yes, Neem Oil and Bio Pesticide are 100% organic.</p></div>
+  <section class="cat-hero">
+    <h1>🛡️ Pesticides - Crop Protection</h1>
+    <p>Complete protection for your crops: Neem Oil, Insecticide, Fungicide, and Herbicide. Control pests, fungus, weeds, and termites safely.</p>
+    <span>★ Seller: FarmerCart | Free Delivery Above ₹499</span>
+  </section>
+
+  <div class="cat-stats">
+    <div><b>16+</b> Crop Protection</div>
+    <div><b>4.5★</b> Average Rating</div>
+    <div><b>2,800+</b> Farmers Bought</div>
+    <div><b>Safe</b> &amp; Tested</div>
+  </div>
+
+  <div class="cat-filter">
+    <label for="s" class="sr-only">Filter pesticides by name</label>
+    <input id="s" type="search" placeholder="Search pesticide..." oninput="render()">
+    <label for="sort" class="sr-only">Sort pesticides</label>
+    <select id="sort" onchange="render()">
+      <option value="">Sort: Popularity</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+    </select>
+    <label for="price" class="sr-only">Filter pesticides by price</label>
+    <select id="price" onchange="render()">
+      <option value="">All Prices</option>
+      <option value="0-300">Under ₹300</option>
+      <option value="300-600">₹300 - ₹600</option>
+      <option value="600-9999">Above ₹600</option>
+    </select>
+    <a href="cart.html" class="btn-blue">Go to Cart →</a>
+  </div>
+
+  <div class="section-title">
+    <h2>All Pesticides</h2>
+    <span id="count" class="section-tag">16 Products Found</span>
+  </div>
+  <div class="cat-grid" id="list"></div>
+
+  <div class="section-title"><h2>🛡️ Pesticide Guide - Which Solution For Which Problem?</h2></div>
+  <div class="cat-info">
+    <h3>Pest &amp; Disease Quick Guide</h3>
+    <p style="line-height:1.9;margin-top:8px">
+      <b>Green Caterpillar:</b> Imidacloprid or Neem Oil — 2ml per litre of water.<br>
+      <b>Aphid:</b> Dimethoate — spray under the leaves.<br>
+      <b>Whitefly:</b> Acetamiprid — spray early in the morning.<br>
+      <b>Fungus / Blight:</b> Saaf Fungicide — 2g per litre.<br>
+      <b>Weed:</b> Herbicide — follow packet dosage strictly.<br>
+      <b>Termite:</b> Chlorpyrifos — apply near root zone.
+    </p>
+  </div>
+
+  <div class="cat-info">
+    <h3>⚠️ Safety Guidelines</h3>
+    <p style="line-height:1.9;margin-top:8px">
+      1. Always wear a mask, gloves, and protective glasses while spraying.<br>
+      2. Do not spray in strong sunlight; spray after 4 PM.<br>
+      3. Never spray against the wind.<br>
+      4. Wash hands and face and change clothes immediately after spraying.<br>
+      5. Keep bottles locked away from children and livestock.<br>
+      6. Follow the pre-harvest waiting period (at least 7 days for vegetables).
+    </p>
+  </div>
+
+  <div class="section-title"><h2>⭐ Farmer Reviews</h2></div>
+  <div class="cat-review"><b>Priya Singh - Itaunja ★★★★★</b><p>"Bought Neem Oil, cabbage insects were gone in 2 days. Organic and effective."</p></div>
+  <div class="cat-review"><b>Vikash Yadav ★★★★☆</b><p>"Saaf Fungicide works very well. Tomato blight stopped completely."</p></div>
+
+  <div class="section-title"><h2>❓ Pesticide FAQs</h2></div>
+  <div class="cat-faq"><b>Q: How quickly does it work?</b><p>A: Insects begin reducing within 2–3 days, with full effect in 7 days.</p></div>
+  <div class="cat-faq"><b>Q: Do you stock organic options?</b><p>A: Yes, Neem Oil and Bio Pesticide are 100% organic.</p></div>
 </main>
+
+<footer>
+  <b>FarmerCart | Direct From Farmer Seller</b><br>
+  Seeds • Fertilizer • Pesticides • Fresh Crops • Grocery • Farm Tools<br>
+  Support: 📞 <a href="tel:+919876543210">9876543210</a> • ✉️ support@farmercart.in • Greater Noida, UP
+</footer>
+
+<script src="products.js"></script>
+<script src="main.js"></script>
 <script>
-let all=[
-{id:301,name:'Neem Oil Pesticide - 1 Litre',price:299,old:449,rating:'4.6',emoji:'🛡️',stock:'In Stock',desc:'100% Organic, works on all insects',tag:'ORGANIC'},
-{id:302,name:'Insecticide - Imidacloprid 500ml',price:499,old:699,rating:'4.5',emoji:'🛡️',stock:'In Stock',desc:'Controls green caterpillar and aphid',tag:'BESTSELLER'},
-{id:303,name:'Fungicide - Saaf 500g',price:349,old:499,rating:'4.7',emoji:'🛡️',stock:'In Stock',desc:'Best for blight and fungus',tag:'BESTSELLER'},
-{id:304,name:'Herbicide - Weed Killer 1L',price:599,old:799,rating:'4.3',emoji:'🛡️',stock:'In Stock',desc:'Cleans weeds, safe for crop',tag:''},
-{id:305,name:'Termite Killer - 1 Litre',price:399,old:549,rating:'4.4',emoji:'🛡️',stock:'In Stock',desc:'Complete termite control',tag:''},
-{id:306,name:'Rat Killer - 500g',price:149,old:199,rating:'4.3',emoji:'🛡️',stock:'In Stock',desc:'Effective rat control',tag:''},
-{id:307,name:'Mosquito / Fly Spray - 1L',price:249,old:349,rating:'4.5',emoji:'🛡️',stock:'In Stock',desc:'For home and farm both',tag:''},
-{id:308,name:'Bio Pesticide - Organic 1L',price:449,old:599,rating:'4.6',emoji:'🌿',stock:'In Stock',desc:'100% Bio, safe for children',tag:'ORGANIC'},
-{id:309,name:'Dimethoate 30% - 500ml',price:329,old:449,rating:'4.5',emoji:'🛡️',stock:'In Stock',desc:'Best for aphid',tag:''},
-{id:310,name:'Acetamiprid - 250g',price:399,old:549,rating:'4.4',emoji:'🛡️',stock:'In Stock',desc:'Controls whitefly',tag:'NEW'},
-{id:311,name:'Chlorpyrifos - 1 Litre',price:499,old:649,rating:'4.5',emoji:'🛡️',stock:'In Stock',desc:'Termite + insect both',tag:''},
-{id:312,name:'Copper Oxychloride - 500g',price:299,old:399,rating:'4.6',emoji:'🛡️',stock:'In Stock',desc:'Traditional fungus medicine',tag:''},
-{id:313,name:'Mancozeb - 500g',price:279,old:379,rating:'4.5',emoji:'🛡️',stock:'In Stock',desc:'Potato and tomato blight',tag:''},
-{id:314,name:'Glyphosate - Weed Killer 1L',price:549,old:729,rating:'4.4',emoji:'🛡️',stock:'In Stock',desc:'Cleans even big weeds',tag:''},
-{id:315,name:'Spray Pump - 16L Battery',price:2499,old:3499,rating:'4.6',emoji:'🧰',stock:'In Stock',desc:'Battery pump, easy to use',tag:'COMBO'},
-{id:316,name:'Spray Pump - 16L Manual',price:1299,old:1799,rating:'4.5',emoji:'🧰',stock:'In Stock',desc:'Hand pump, low price',tag:''},
-{id:317,name:'Neem + Saaf Combo',price:599,old:899,rating:'4.7',emoji:'🎁',stock:'In Stock',desc:'Combo offer, save ₹300',tag:'COMBO'},
-{id:318,name:'All in One Kit - 4 Medicines',price:999,old:1499,rating:'4.8',emoji:'🎁',stock:'In Stock',desc:'Neem + Insect + Fungus + Weed',tag:'COMBO'}
-];
-function render(){let q=(document.getElementById('s').value||'').toLowerCase(); let sort=document.getElementById('sort').value; let pr=document.getElementById('price').value; let list=all.filter(p=>p.name.toLowerCase().includes(q) && (!pr || (pr=='0-300'&&p.price<=300) || (pr=='300-600'&&p.price>300))); if(sort=='low') list.sort((a,b)=>a.price-b.price); if(sort=='high') list.sort((a,b)=>b.price-a.price); document.getElementById('list').innerHTML=list.map(p=>{let off=Math.round((1-p.price/p.old)*100); return `<div class="cat-card">${p.tag?`<span class="tag ${p.tag=='ORGANIC'?'tag-green':''}">${p.tag}</span>`:''}<div class="cat-emoji">${p.emoji}</div><span class="cat-badge">Pesticide • ${p.stock}</span><h4 style="margin:8px 0">${p.name}</h4><p class="cat-desc">${p.desc}</p><p><span class="p-rating">${p.rating} ★</span> 2,800+ Ratings</p><p class="p-price">₹${p.price} <span class="p-old">₹${p.old}</span> <span class="p-off">${off}% off</span></p><p class="p-delivery">FREE Delivery • COD Available</p><p class="phone-box">Seller: FarmerCart</p><br><button class="btn" onclick="add(${p.id})">ADD TO CART</button><button class="btn btn-buy" onclick="buy(${p.id})">BUY NOW</button></div>`}).join('');}
-function add(id){let cart=JSON.parse(localStorage.getItem('fc_cart')||'[]'); let p=all.find(x=>x.id==id); let ex=cart.find(x=>x.id==id); if(ex) ex.qty++; else cart.push({...p,cat:'Pesticide',qty:1}); localStorage.setItem('fc_cart',JSON.stringify(cart)); document.getElementById('cc').innerText=cart.length; alert(p.name+' added to cart!');}
-function buy(id){add(id); location.href='cart.html';}
-render(); document.getElementById('cc').innerText=JSON.parse(localStorage.getItem('fc_cart')||'[]').length;
+const pestProducts = getCatalog().filter(p => p.cat === 'Pesticide');
+function render() {
+  const q = (document.getElementById('s').value || '').trim().toLowerCase();
+  const sort = document.getElementById('sort').value;
+  const pr = document.getElementById('price').value;
+  let list = pestProducts.filter(p =>
+    p.name.toLowerCase().includes(q) &&
+    (!pr || (pr === '0-300' && p.price <= 300) || (pr === '300-600' && p.price > 300 && p.price <= 600) || (pr === '600-9999' && p.price > 600))
+  );
+  if (sort === 'low') list.sort((a, b) => a.price - b.price);
+  if (sort === 'high') list.sort((a, b) => b.price - a.price);
+  document.getElementById('count').textContent = list.length + ' Products Found';
+  document.getElementById('list').innerHTML = list.length
+    ? list.map(p => renderProductCard(p, { showFarmer: false, showContact: false })).join('')
+    : '<div class="card">No pesticides match your filter.</div>';
+}
+render();
 </script>
-<footer><b>FarmerCart | Seller Only: FarmerCart</b></footer>
-</body></html>
+</body>
+</html>
