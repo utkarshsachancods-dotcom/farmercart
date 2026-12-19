@@ -138,20 +138,27 @@
 </footer>
 
 <script src="products.js"></script>
+<script src="api.js"></script>
 <script src="main.js"></script>
 <script>
 function renderHome() {
-  const catalog = getCatalog();
-  const farmerProducts = JSON.parse(localStorage.getItem('fc_farmer_products') || '[]');
+  const catalog = window._fcLiveCatalog || getCatalog();
+  const newOnes = catalog.filter(p => p.tag === 'NEW');
   const dealIds = window.FEATURED_DEAL_IDS || [];
   let deals = dealIds.map(id => catalog.find(p => p.id === id)).filter(Boolean);
-  if (farmerProducts.length > 0) {
-    deals = [...farmerProducts, ...deals].slice(0, 12);
+  if (newOnes.length > 0) {
+    const merged = [];
+    const seen = new Set();
+    [...newOnes, ...deals].forEach(p => {
+      if (!seen.has(p.id)) { seen.add(p.id); merged.push(p); }
+    });
+    deals = merged.slice(0, 12);
   }
   const grid = document.getElementById('homeGrid');
   grid.innerHTML = deals.map(p => renderProductCard(p, { showFarmer: true, showContact: true })).join('');
 }
 renderHome();
+window.onFarmerCartReady = renderHome;
 </script>
 </body>
 </html>

@@ -77,12 +77,11 @@
     <div class="cat-faq"><b>Q: How can I pay? Is COD available?</b><p>A: Yes — Cash on Delivery (COD), UPI, and Card are all available.</p></div>
     <div class="cat-faq"><b>Q: What is the return policy?</b><p>A: 7-day easy return on damaged products. Share a photo on WhatsApp for quick resolution.</p></div>
     <div class="cat-faq"><b>Q: How long does delivery take?</b><p>A: Delivery takes 2–4 days. Orders above ₹499 qualify for free delivery.</p></div>
-    <div class="cat-faq"><b>Q: How do I become a farmer seller?</b><p>A: Visit the Become Seller page, enter your name, mobile number, and village, then add your products.</p></div>
-    <div class="cat-faq"><b>Q: Are seeds and fertilizers original?</b><p>A: Yes, 100% original company-sealed packs with a refund guarantee.</p></div>
-    <div class="cat-faq"><b>Q: Can I talk to the farmer directly?</b><p>A: Yes, direct listings include the farmer's Call and WhatsApp buttons.</p></div>
+    <div class="cat-faq"><b>Q: How do I become a farmer seller?</b><p>A: Visit the Become Seller page, create your farmer account, then publish your products.</p></div>
+    <div class="cat-faq"><b>Q: Are promo codes available?</b><p>A: Yes! Try <code>KISAN10</code>, <code>WELCOME50</code>, or <code>FREEDEL</code> at checkout.</p></div>
   </div>
 
-  <div class="section-title"><h2>✉️ Send Us A Message</h2></div>
+  <div class="section-title"><h2>✉️ Send Us A Support Ticket</h2></div>
   <form class="card" onsubmit="sendHelp(event)">
     <div class="row">
       <div>
@@ -96,8 +95,11 @@
     </div>
     <label for="hmsg">Your Question or Issue *</label>
     <textarea id="hmsg" rows="4" placeholder="Example: My order #FC12345 is not delivered yet" required></textarea>
-    <button class="btn-blue" type="submit" style="margin-top:14px">Send Message on WhatsApp →</button>
-    <p style="font-size:12px;color:#555;margin-top:8px">Opens your message in WhatsApp. Replies within 2 hours (9 AM – 9 PM).</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn-blue" type="submit">Submit Support Ticket →</button>
+      <button class="btn" type="button" onclick="openWhatsAppHelp()">Send via WhatsApp</button>
+    </div>
+    <p id="supConfirm" role="status" class="hidden" style="margin-top:10px;color:#15803d;font-weight:700"></p>
   </form>
 
   <div class="card" style="text-align:center">
@@ -115,6 +117,7 @@
 </footer>
 
 <script src="products.js"></script>
+<script src="api.js"></script>
 <script src="main.js"></script>
 <script>
 function searchHelp() {
@@ -124,11 +127,27 @@ function searchHelp() {
   });
 }
 
-function sendHelp(e) {
+async function sendHelp(e) {
   e.preventDefault();
   const name = document.getElementById('hname').value.trim();
   const phone = document.getElementById('hphone').value.trim();
   const msg = document.getElementById('hmsg').value.trim();
+  try {
+    const res = await FarmerAPI.submitSupport(name, phone, msg);
+    const el = document.getElementById('supConfirm');
+    el.textContent = `✅ Ticket ${res.ticket.id} saved! Our support team will contact you within 2 hours.`;
+    el.classList.remove('hidden');
+    document.getElementById('hmsg').value = '';
+    showToast('Support ticket submitted!');
+  } catch (err) {
+    showToast(err.message);
+  }
+}
+
+function openWhatsAppHelp() {
+  const name = document.getElementById('hname').value.trim() || 'Customer';
+  const phone = document.getElementById('hphone').value.trim();
+  const msg = document.getElementById('hmsg').value.trim() || 'I need help with FarmerCart';
   const text = 'Hello FarmerCart,%0AName: ' + encodeURIComponent(name) + '%0APhone: ' + encodeURIComponent(phone) + '%0AProblem: ' + encodeURIComponent(msg);
   window.open('https://wa.me/919876543210?text=' + text, '_blank', 'noopener,noreferrer');
 }

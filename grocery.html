@@ -109,10 +109,12 @@
 </footer>
 
 <script src="products.js"></script>
+<script src="api.js"></script>
 <script src="main.js"></script>
 <script>
-const groceryProducts = getCatalog().filter(p => p.cat === 'Grocery');
+function getGroceryProducts() { return (window._fcLiveCatalog || getCatalog()).filter(p => p.cat === 'Grocery'); }
 function render() {
+  const groceryProducts = getGroceryProducts();
   const q = (document.getElementById('s').value || '').trim().toLowerCase();
   const sort = document.getElementById('sort').value;
   const pr = document.getElementById('price').value;
@@ -128,6 +130,7 @@ function render() {
     : '<div class="card">No grocery items match your filter.</div>';
 }
 render();
+window.onFarmerCartReady = render;
 </script>
 </body>
 </html>

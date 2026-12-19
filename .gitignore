@@ -1,3 +1,6 @@
+# Runtime database (auto-created with seed data on first server start)
+server/db.json
+
 # OS generated files
 .DS_Store
 Thumbs.db

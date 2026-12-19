@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Farmer Products - FarmerCart</title>
+  <title>Farmer Products &amp; Seller Dashboard - FarmerCart</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -46,26 +46,51 @@
 <main>
   <section class="cat-hero">
     <h1>👨‍🌾 Farmer Products &amp; Seller Dashboard</h1>
-    <p>Direct listings submitted by registered farmers and local sellers. Contact the farmer directly by phone or WhatsApp, or add your own listing.</p>
+    <p>Browse direct listings from local farmers, manage seller inventory, update customer order statuses, and review support tickets.</p>
     <span>★ Zero Commission • Direct Farmer Contact</span>
   </section>
 
-  <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-    <div>
-      <h2>Sell Your Harvest or Agri-Inputs</h2>
-      <p style="font-size:13px;color:#555">Registered farmers and sellers can publish new listings here in seconds.</p>
-    </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <a href="farmer-register.html" class="btn-buy">👨‍🌾 Register As Farmer</a>
-      <a href="add-product.html" class="btn">➕ Add New Product</a>
-    </div>
+  <div class="tab-bar" role="tablist">
+    <button type="button" class="tab-btn active" id="tabBtnListings" onclick="switchDashTab('listings')">🌾 Farmer Listings</button>
+    <button type="button" class="tab-btn" id="tabBtnManage" onclick="switchDashTab('manage')">📦 Manage Products</button>
+    <button type="button" class="tab-btn" id="tabBtnOrders" onclick="switchDashTab('orders')">🚚 Order Fulfillment</button>
+    <button type="button" class="tab-btn" id="tabBtnSupport" onclick="switchDashTab('support')">✉️ Support Tickets</button>
   </div>
 
-  <div class="section-title">
-    <h2>Farmer Listings</h2>
-    <span id="farmerProdCount" class="section-tag">0 Listings</span>
-  </div>
-  <div class="grid" id="farmerGrid"></div>
+  <!-- TAB 1: PUBLIC LISTINGS -->
+  <section id="dashListings">
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div>
+        <h2>Sell Your Harvest or Agri-Inputs</h2>
+        <p style="font-size:13px;color:#555">Sign in as a Farmer Seller or Admin to publish and manage your listings.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="farmer-register.html" class="btn-buy">👨‍🌾 Register As Farmer</a>
+        <a href="add-product.html" class="btn">➕ Add New Product</a>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2>Farmer Direct Listings</h2>
+      <span id="farmerProdCount" class="section-tag">0 Listings</span>
+    </div>
+    <div class="grid" id="farmerGrid"></div>
+  </section>
+
+  <!-- TAB 2: MANAGE PRODUCTS -->
+  <section id="dashManage" class="hidden">
+    <div id="manageBox" class="card"></div>
+  </section>
+
+  <!-- TAB 3: ORDER FULFILLMENT -->
+  <section id="dashOrders" class="hidden">
+    <div id="ordersManageBox" class="card"></div>
+  </section>
+
+  <!-- TAB 4: SUPPORT TICKETS -->
+  <section id="dashSupport" class="hidden">
+    <div id="supportManageBox" class="card"></div>
+  </section>
 </main>
 
 <footer>
@@ -75,20 +100,116 @@
 </footer>
 
 <script src="products.js"></script>
+<script src="api.js"></script>
 <script src="main.js"></script>
 <script>
-function renderFarmerProducts() {
-  const userAdded = JSON.parse(localStorage.getItem('fc_farmer_products') || '[]');
-  const ownerAdded = JSON.parse(localStorage.getItem('fc_custom_products') || '[]');
-  const featuredFarmers = (window.ALL_PRODUCTS || []).filter(p => [101, 201, 401, 402, 403, 501].includes(p.id));
-  const list = [...userAdded, ...ownerAdded, ...featuredFarmers];
+function switchDashTab(tab) {
+  ['listings', 'manage', 'orders', 'support'].forEach(t => {
+    const cap = t.charAt(0).toUpperCase() + t.slice(1);
+    document.getElementById('dash' + cap).classList.toggle('hidden', t !== tab);
+    document.getElementById('tabBtn' + cap).classList.toggle('active', t === tab);
+  });
+}
 
-  document.getElementById('farmerProdCount').textContent = list.length + ' Listings';
-  document.getElementById('farmerGrid').innerHTML = list.map(p =>
+async function renderDashboard() {
+  const catalog = await FarmerAPI.getProducts();
+  window._fcLiveCatalog = catalog;
+  const user = FarmerAPI.getCurrentUser();
+  const isStaff = user && (user.role === 'farmer' || user.role === 'admin');
+
+  const farmerListings = catalog.filter(p => p.tag === 'NEW' || [101, 201, 401, 402, 403, 501, 315].includes(p.id));
+  document.getElementById('farmerProdCount').textContent = farmerListings.length + ' Listings';
+  document.getElementById('farmerGrid').innerHTML = farmerListings.map(p =>
     renderProductCard(p, { showFarmer: true, showContact: true })
   ).join('');
+
+  if (!isStaff) {
+    const gate = `<div style="padding:10px 0">
+      <h2>Farmer Seller / Admin Sign-In Required</h2>
+      <p style="margin:8px 0 14px;color:#555">Sign in as a Farmer Seller (<code>9000000001</code> / <code>farmer123</code>) or Admin (<code>admin@farmercart.in</code> / <code>admin123</code>) to manage inventory and orders.</p>
+      <a href="login.html" class="btn-buy">Sign In →</a>
+    </div>`;
+    document.getElementById('manageBox').innerHTML = gate;
+    document.getElementById('ordersManageBox').innerHTML = gate;
+    document.getElementById('supportManageBox').innerHTML = gate;
+    return;
+  }
+
+  const manageable = user.role === 'admin' ? catalog.slice(0, 25) : catalog.filter(p => p.ownerId === user.id || p.mobile === user.mobile);
+  document.getElementById('manageBox').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+      <h2>Manage Products (${manageable.length})</h2>
+      <a href="add-product.html" class="btn">➕ Add Product</a>
+    </div>
+    ${manageable.length ? manageable.map(p => `
+      <div style="border-bottom:1px solid #e8e0c9;padding:10px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <div>
+          <b>${esc(p.name)}</b> <span class="badge">${esc(p.cat)}</span><br>
+          <small style="color:#555">₹${p.price} • Farmer: ${esc(p.farmer || 'FarmerCart')} (${esc(p.mobile || '')})</small>
+        </div>
+        <div style="display:flex;gap:8px">
+          <a href="product.html?id=${p.id}" class="btn-outline" style="padding:6px 10px;font-size:12px">View</a>
+          <button type="button" class="btn-danger" onclick="removeProduct(${p.id})">Delete</button>
+        </div>
+      </div>
+    `).join('') : '<p style="color:#555">No custom listings found yet. Click Add Product to publish your first item!</p>'}
+  `;
+
+  const orders = await FarmerAPI.getOrders();
+  const statuses = ['Ordered', 'Packed', 'Shipped', 'Out for Delivery', 'Delivered', 'Cancelled'];
+  document.getElementById('ordersManageBox').innerHTML = `
+    <h2>Order Fulfillment (${orders.length})</h2>
+    ${orders.length ? orders.map(o => `
+      <div style="border-bottom:1px solid #e8e0c9;padding:12px 0">
+        <b>Order ${esc(o.id)}</b> — ₹${o.total} (${esc(o.pay)}) • Buyer: ${esc(o.name)} (${esc(o.phone)})<br>
+        <small style="color:#555">${(o.items || []).map(i => `${esc(i.name)} × ${i.qty}`).join(', ')}</small>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
+          <label for="st-${esc(o.id)}" style="margin:0">Status:</label>
+          <select id="st-${esc(o.id)}" style="max-width:220px" onchange="changeOrderStatus('${esc(o.id)}', this.value)">
+            ${statuses.map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+    `).join('') : '<p style="color:#555;margin-top:8px">No orders placed yet.</p>'}
+  `;
+
+  if (user.role === 'admin') {
+    const tickets = await FarmerAPI.getSupportTickets();
+    document.getElementById('supportManageBox').innerHTML = `
+      <h2>Customer Support Tickets (${tickets.length})</h2>
+      ${tickets.length ? tickets.map(t => `
+        <div style="border-bottom:1px solid #e8e0c9;padding:10px 0">
+          <b>${esc(t.id)}</b> — ${esc(t.name)} (📞 ${esc(t.phone || 'N/A')})<br>
+          <p style="font-size:13px;color:#333;margin-top:4px">${esc(t.message)}</p>
+        </div>
+      `).join('') : '<p style="color:#555;margin-top:8px">No support tickets submitted yet.</p>'}
+    `;
+  } else {
+    document.getElementById('supportManageBox').innerHTML = '<h2>Support Tickets</h2><p style="color:#555;margin-top:6px">Only Admin accounts can view support tickets.</p>';
+  }
 }
-renderFarmerProducts();
+
+async function removeProduct(id) {
+  try {
+    await FarmerAPI.deleteProduct(id);
+    showToast('Product deleted.');
+    await renderDashboard();
+  } catch (err) {
+    showToast(err.message);
+  }
+}
+
+async function changeOrderStatus(orderId, status) {
+  try {
+    await FarmerAPI.updateOrderStatus(orderId, status);
+    showToast(`Order ${orderId} updated to ${status}`);
+  } catch (err) {
+    showToast(err.message);
+  }
+}
+
+window.onFarmerCartReady = renderDashboard;
+window.onAuthChanged = renderDashboard;
 </script>
 </body>
 </html>

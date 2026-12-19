@@ -21,7 +21,7 @@
       <option value="en">🌐 EN</option>
       <option value="hi">🌐 हिन्दी</option>
     </select>
-    <a href="farmernew.html" class="head-btn">Farmer Products</a>
+    <a href="login.html" class="head-btn" data-en="Login">Login</a>
     <a href="cart.html" class="head-cart">🛒 Cart (<span id="cartCount">0</span>)</a>
     <button type="button" id="menuToggleBtn" class="menu-toggle" aria-expanded="false" aria-controls="mainNav" onclick="toggleNav()">☰ Menu</button>
   </div>
@@ -45,21 +45,34 @@
 <main style="max-width:900px">
   <section class="banner">
     <h1>👨‍🌾 Become A Farmer Seller</h1>
-    <p>Sell your Seeds, Fertilizer, and Fresh Crops directly to buyers with zero commission. Customers can call or WhatsApp you directly.</p>
+    <p>Create your Farmer Seller account to publish Seeds, Fertilizer, and Fresh Crops directly to buyers with zero commission.</p>
   </section>
 
   <form class="card" style="margin-top:16px" onsubmit="registerFarmer(event)">
-    <h2>1. Farmer Registration Form</h2>
-    <p style="font-size:13px;color:#555;margin-top:4px">Fill out this form so buyers can see your contact details and place direct orders.</p>
+    <h2>1. Farmer Seller Account Registration</h2>
+    <p style="font-size:13px;color:#555;margin-top:4px">Already registered? <a href="login.html" style="color:#1b5e20;font-weight:700">Sign in here</a>.</p>
 
-    <label for="fName">Full Name *</label>
-    <input id="fName" placeholder="e.g. Ram Singh" required>
+    <div class="row">
+      <div>
+        <label for="fName">Full Name *</label>
+        <input id="fName" placeholder="e.g. Ram Singh" required>
+      </div>
+      <div>
+        <label for="fMobile">Mobile Number * (10 digits)</label>
+        <input id="fMobile" type="tel" maxlength="10" placeholder="10-digit mobile number" required>
+      </div>
+    </div>
 
-    <label for="fMobile">Mobile Number * (Buyers will call or WhatsApp you on this number)</label>
-    <input id="fMobile" type="tel" maxlength="10" placeholder="10-digit mobile number" required>
-
-    <label for="fVillage">Village / City *</label>
-    <input id="fVillage" placeholder="e.g. Greater Noida" required>
+    <div class="row">
+      <div>
+        <label for="fVillage">Village / City *</label>
+        <input id="fVillage" placeholder="e.g. Greater Noida" required>
+      </div>
+      <div>
+        <label for="fPass">Create Password * (min 6 chars)</label>
+        <input id="fPass" type="password" minlength="6" placeholder="Create password" required>
+      </div>
+    </div>
 
     <div class="row">
       <div>
@@ -79,13 +92,13 @@
       </div>
     </div>
 
-    <button class="btn btn-buy" type="submit" style="width:100%;padding:14px;margin-top:16px">✅ REGISTER AS SELLER</button>
+    <button class="btn btn-buy" type="submit" style="width:100%;padding:14px;margin-top:16px">✅ CREATE SELLER ACCOUNT</button>
     <p id="msg" role="status" style="display:none;background:#e8f5e9;color:#1b5e20;font-weight:700;padding:12px;border-radius:8px;margin-top:12px"></p>
   </form>
 
   <form class="card" style="margin-top:14px" onsubmit="addFarmerProduct(event)">
-    <h2>2. Add Your Product (After Registration)</h2>
-    <p style="font-size:13px;color:#555;margin-top:4px">After registering above, add your crop or product here to show it on the Home and Farmer Products pages.</p>
+    <h2>2. Publish Your Product</h2>
+    <p style="font-size:13px;color:#555;margin-top:4px">Sign in or register above, then add your produce or farm supply listing.</p>
 
     <label for="pName">Product Name *</label>
     <input id="pName" placeholder="e.g. Tomato - 1kg, Wheat Seeds 5kg" required>
@@ -119,13 +132,13 @@
       </div>
     </div>
 
-    <button class="btn" type="submit" style="width:100%;padding:14px;margin-top:16px">➕ ADD MY PRODUCT</button>
+    <button class="btn" type="submit" style="width:100%;padding:14px;margin-top:16px">➕ PUBLISH PRODUCT</button>
   </form>
 
   <section class="card" style="margin-top:14px">
     <h2>👥 Registered Farmer Sellers</h2>
     <div id="farmerList" style="margin-top:8px"></div>
-    <a href="farmernew.html" class="btn-buy" style="display:block;text-align:center;margin-top:14px">👀 View Farmer Products Page →</a>
+    <a href="farmernew.html" class="btn-buy" style="display:block;text-align:center;margin-top:14px">👀 Open Farmer Products Dashboard →</a>
   </section>
 </main>
 
@@ -136,83 +149,66 @@
 </footer>
 
 <script src="products.js"></script>
+<script src="api.js"></script>
 <script src="main.js"></script>
 <script>
-const farmers = JSON.parse(localStorage.getItem('fc_farmers') || '[]');
-
-function showFarmers() {
+async function showFarmers() {
   const el = document.getElementById('farmerList');
+  const farmers = await FarmerAPI.getFarmers();
   if (!farmers.length) {
-    el.innerHTML = '<p style="color:#555">No local farmers registered in this browser yet. Be the first to register above!</p>';
+    el.innerHTML = '<p style="color:#555">No farmers registered yet. Be the first above!</p>';
     return;
   }
   el.innerHTML = farmers.map(f => `<div style="border-bottom:1px solid #eee;padding:10px 0">
-    👨‍🌾 <b>${f.name}</b> — 📞 ${f.mobile} — 📍 ${f.village} (${f.type})<br>
+    👨‍🌾 <b>${esc(f.name)}</b> — 📞 ${esc(f.mobile)} — 📍 ${esc(f.village || 'Greater Noida')}<br>
     <div style="margin-top:6px;display:flex;gap:12px">
-      <a href="tel:+91${f.mobile}" style="color:#1565c0;font-weight:700;text-decoration:none">📞 Call</a>
-      <a href="https://wa.me/91${f.mobile}" target="_blank" rel="noopener noreferrer" style="color:#12733e;font-weight:700;text-decoration:none">💬 WhatsApp</a>
+      <a href="tel:+91${esc(f.mobile)}" style="color:#1565c0;font-weight:700;text-decoration:none">📞 Call</a>
+      <a href="https://wa.me/91${esc(f.mobile)}" target="_blank" rel="noopener noreferrer" style="color:#12733e;font-weight:700;text-decoration:none">💬 WhatsApp</a>
     </div>
   </div>`).join('');
 }
 
-function registerFarmer(e) {
+async function registerFarmer(e) {
   e.preventDefault();
-  const n = document.getElementById('fName').value.trim();
-  const m = document.getElementById('fMobile').value.trim();
-  const v = document.getElementById('fVillage').value.trim();
-  if (m.length !== 10 || isNaN(m)) {
-    showToast('Please enter a valid 10-digit mobile number.');
-    return;
+  try {
+    const res = await FarmerAPI.register({
+      name: document.getElementById('fName').value.trim(),
+      mobile: document.getElementById('fMobile').value.trim(),
+      village: document.getElementById('fVillage').value.trim(),
+      password: document.getElementById('fPass').value,
+      farmType: document.getElementById('fType').value,
+      experience: document.getElementById('fExp').value,
+      role: 'farmer'
+    });
+    refreshHeaderSession();
+    const msgEl = document.getElementById('msg');
+    msgEl.style.display = 'block';
+    msgEl.textContent = `✅ Seller account created! Welcome ${res.user.name} — publish your product in Step 2 below.`;
+    await showFarmers();
+    showToast('Seller account ready!');
+  } catch (err) {
+    showToast(err.message);
   }
-  farmers.push({
-    name: n, mobile: m, village: v,
-    type: document.getElementById('fType').value,
-    exp: document.getElementById('fExp').value
-  });
-  localStorage.setItem('fc_farmers', JSON.stringify(farmers));
-  localStorage.setItem('fc_current_farmer', JSON.stringify({ name: n, mobile: m, village: v }));
-  const msgEl = document.getElementById('msg');
-  msgEl.style.display = 'block';
-  msgEl.textContent = `✅ Registration successful! Welcome ${n} — you can now add your products in Step 2 below.`;
-  showFarmers();
-  showToast('Registered as farmer seller!');
 }
 
-function addFarmerProduct(e) {
+async function addFarmerProduct(e) {
   e.preventDefault();
-  const cur = JSON.parse(localStorage.getItem('fc_current_farmer') || 'null');
-  if (!cur) {
-    showToast('Please complete Step 1 (Farmer Registration) first.');
-    return;
+  try {
+    await FarmerAPI.createProduct({
+      name: document.getElementById('pName').value.trim(),
+      price: Number(document.getElementById('pPrice').value),
+      old: Number(document.getElementById('pOld').value),
+      cat: document.getElementById('pCat').value,
+      stock: document.getElementById('pStock').value.trim() || 'In Stock'
+    });
+    showToast('Product published to FarmerCart!');
+    setTimeout(() => { location.href = 'farmernew.html'; }, 700);
+  } catch (err) {
+    showToast(err.message);
   }
-  const name = document.getElementById('pName').value.trim();
-  const price = Number(document.getElementById('pPrice').value);
-  const oldInput = Number(document.getElementById('pOld').value);
-  const oldPrice = oldInput > price ? oldInput : Math.round(price * 1.3);
-  const cat = document.getElementById('pCat').value;
-
-  const list = JSON.parse(localStorage.getItem('fc_farmer_products') || '[]');
-  list.unshift({
-    id: Date.now(),
-    cat: cat,
-    name: name,
-    price: price,
-    old: oldPrice,
-    rating: '4.7',
-    reviews: '15',
-    img: (window.CATEGORY_IMAGES && window.CATEGORY_IMAGES[cat]) || 'images/fresh-crops.svg',
-    seller: 'FarmerCart',
-    farmer: cur.name,
-    mobile: cur.mobile,
-    village: cur.village,
-    stock: document.getElementById('pStock').value.trim() || 'In Stock'
-  });
-  localStorage.setItem('fc_farmer_products', JSON.stringify(list));
-  showToast('Product published! Opening Farmer Products...');
-  setTimeout(() => { location.href = 'farmernew.html'; }, 700);
 }
 
-showFarmers();
+window.onFarmerCartReady = showFarmers;
 </script>
 </body>
 </html>

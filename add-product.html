@@ -22,6 +22,7 @@
       <option value="hi">🌐 हिन्दी</option>
     </select>
     <a href="farmernew.html" class="head-btn">Farmer Products</a>
+    <a href="login.html" class="head-btn" data-en="Login">Login</a>
     <a href="cart.html" class="head-cart">🛒 Cart (<span id="cartCount">0</span>)</a>
     <button type="button" id="menuToggleBtn" class="menu-toggle" aria-expanded="false" aria-controls="mainNav" onclick="toggleNav()">☰ Menu</button>
   </div>
@@ -47,9 +48,15 @@
     <h1 style="font-size:20px;color:#1b5e20">Add New Product</h1>
     <a href="farmernew.html" class="section-link">← Back to Farmer Products</a>
   </div>
-  <p style="color:#555;margin-bottom:14px">List Seeds, Fertilizer, Pesticides, Fresh Crops, Grocery, or Farm Tools on FarmerCart.</p>
 
-  <form onsubmit="addProduct(event)" class="card">
+  <div id="sellerGate" class="card hidden">
+    <h2>Farmer Seller / Admin Login Required</h2>
+    <p style="margin:8px 0 12px;color:#555">Sign in as a Farmer Seller (<code>9000000001</code> / <code>farmer123</code>) or register as a seller to publish products.</p>
+    <a href="login.html" class="btn-buy">Sign In →</a>
+    <a href="farmer-register.html" class="btn-outline" style="margin-left:8px">Register as Farmer Seller</a>
+  </div>
+
+  <form id="addProdForm" onsubmit="addProduct(event)" class="card">
     <label for="pCat">Category *</label>
     <select id="pCat">
       <option value="Seed">Seed</option>
@@ -62,6 +69,9 @@
 
     <label for="pName">Product Name *</label>
     <input id="pName" placeholder="e.g. Urea Fertilizer 45kg, Tomato Seeds 100g" required>
+
+    <label for="pDesc">Description</label>
+    <input id="pDesc" placeholder="Short description about pack size, harvest date, or quality">
 
     <div class="row">
       <div>
@@ -81,7 +91,7 @@
       </div>
       <div>
         <label for="pMobile">Contact Mobile (10 digits)</label>
-        <input id="pMobile" type="tel" maxlength="10" placeholder="e.g. 9876543210">
+        <input id="pMobile" type="tel" maxlength="10" placeholder="e.g. 9000000001">
       </div>
     </div>
 
@@ -96,34 +106,41 @@
 </footer>
 
 <script src="products.js"></script>
+<script src="api.js"></script>
 <script src="main.js"></script>
 <script>
-function addProduct(e) {
-  e.preventDefault();
-  const cat = document.getElementById('pCat').value;
-  const price = Number(document.getElementById('pPrice').value);
-  const oldVal = Number(document.getElementById('pOld').value);
-  const p = {
-    id: Date.now(),
-    cat: cat,
-    name: document.getElementById('pName').value.trim(),
-    price: price,
-    old: oldVal > price ? oldVal : Math.round(price * 1.3),
-    rating: '4.6',
-    reviews: '12',
-    img: (window.CATEGORY_IMAGES && window.CATEGORY_IMAGES[cat]) || 'images/seeds.svg',
-    seller: 'FarmerCart',
-    farmer: document.getElementById('pFarmer').value.trim() || 'FarmerCart Team',
-    mobile: document.getElementById('pMobile').value.trim() || '9876543210',
-    village: 'Greater Noida',
-    stock: 'In Stock'
-  };
-  const custom = JSON.parse(localStorage.getItem('fc_custom_products') || '[]');
-  custom.unshift(p);
-  localStorage.setItem('fc_custom_products', JSON.stringify(custom));
-  showToast('Product added! Redirecting to Farmer Products...');
-  setTimeout(() => { location.href = 'farmernew.html'; }, 700);
+function checkAccess() {
+  const user = FarmerAPI.getCurrentUser();
+  const ok = user && (user.role === 'farmer' || user.role === 'admin');
+  document.getElementById('sellerGate').classList.toggle('hidden', ok);
+  document.getElementById('addProdForm').classList.toggle('hidden', !ok);
+  if (ok) {
+    if (!document.getElementById('pFarmer').value) document.getElementById('pFarmer').value = user.name || '';
+    if (!document.getElementById('pMobile').value) document.getElementById('pMobile').value = user.mobile || '';
+  }
 }
+
+async function addProduct(e) {
+  e.preventDefault();
+  try {
+    await FarmerAPI.createProduct({
+      cat: document.getElementById('pCat').value,
+      name: document.getElementById('pName').value.trim(),
+      desc: document.getElementById('pDesc').value.trim(),
+      price: Number(document.getElementById('pPrice').value),
+      old: Number(document.getElementById('pOld').value),
+      farmer: document.getElementById('pFarmer').value.trim(),
+      mobile: document.getElementById('pMobile').value.trim()
+    });
+    showToast('Product added to catalog!');
+    setTimeout(() => { location.href = 'farmernew.html'; }, 700);
+  } catch (err) {
+    showToast(err.message);
+  }
+}
+
+window.onFarmerCartReady = checkAccess;
+window.onAuthChanged = checkAccess;
 </script>
 </body>
 </html>

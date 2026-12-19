@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login - FarmerCart</title>
+  <title>Login &amp; Sign Up - FarmerCart</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -43,41 +43,99 @@
   <a href="help.html" data-en="Help">Help</a>
 </nav>
 
-<main style="max-width:900px">
+<main style="max-width:940px">
   <div class="auth-card">
     <div class="auth-left">
       <h1>Welcome to FarmerCart</h1>
-      <p style="margin-top:10px;opacity:0.95">Direct from farmer. Fresh crops, seeds &amp; fertilizer at fair prices.</p>
+      <p style="margin-top:10px;opacity:0.95">Buy seeds, fertilizers, pesticides, and farm-fresh crops directly from local farmers.</p>
       <ul style="margin:18px 0 0 18px;line-height:1.9">
-        <li>No account required to browse or order</li>
-        <li>Cash on Delivery (COD), UPI &amp; Card available</li>
-        <li>Free Delivery above ₹499</li>
+        <li>Sync cart, wishlist &amp; orders across sessions</li>
+        <li>Write product reviews &amp; track deliveries</li>
+        <li>Farmers can list &amp; manage their produce</li>
+        <li>Free delivery above ₹499 • COD / UPI / Card</li>
       </ul>
-      <p style="font-size:12px;opacity:0.85;margin-top:20px">Built as a 1st-year student project.</p>
+
+      <div style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);padding:12px;border-radius:10px;margin-top:18px;font-size:12px">
+        <b>Quick Demo Logins:</b><br>
+        Buyer: <code>9876543211</code> / <code>buyer123</code><br>
+        Farmer: <code>9000000001</code> / <code>farmer123</code><br>
+        Admin: <code>admin@farmercart.in</code> / <code>admin123</code>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+          <button type="button" class="btn" style="margin:0;padding:7px 10px;font-size:12px" onclick="fillDemo('buyer')">Buyer</button>
+          <button type="button" class="btn" style="margin:0;padding:7px 10px;font-size:12px" onclick="fillDemo('farmer')">Farmer</button>
+          <button type="button" class="btn-hero-primary" style="padding:7px 10px;font-size:12px" onclick="fillDemo('admin')">Admin</button>
+        </div>
+      </div>
     </div>
 
     <div class="auth-right">
-      <h2>Continue With Mobile Number</h2>
-      <p style="font-size:13px;color:#555;margin:6px 0 14px">Enter your 10-digit mobile number to receive a demo verification code.</p>
-
-      <label for="loginMobile">Mobile Number *</label>
-      <input id="loginMobile" type="tel" placeholder="e.g. 9876543210" maxlength="10" inputmode="numeric">
-
-      <div id="otpBox" style="display:none">
-        <label for="loginOtp">Enter Verification Code *</label>
-        <input id="loginOtp" placeholder="Enter 1234" maxlength="4" inputmode="numeric">
-        <p style="font-size:12px;color:#1b5e20;margin-top:4px">Demo verification code: <b>1234</b></p>
+      <div class="tab-bar" role="tablist">
+        <button type="button" id="tabLogin" class="tab-btn active" onclick="switchAuthTab('login')">Sign In</button>
+        <button type="button" id="tabRegister" class="tab-btn" onclick="switchAuthTab('register')">Create Account</button>
       </div>
 
-      <button type="button" class="btn btn-buy" style="width:100%;padding:14px;margin-top:14px" id="mainBtn" onclick="sendCode()">Send Code →</button>
+      <div id="authErr" class="card hidden" role="alert" style="background:#fee2e2;border-color:#fca5a5;color:#991b1b;padding:10px 14px;font-size:13px;font-weight:700"></div>
 
-      <p style="margin-top:12px;font-size:12px;color:#555">
-        <b>Seller Demo:</b> Use <b>9876543210</b> to open Farmer Products Dashboard.<br>
-        <b>Buyer Demo:</b> Use any other 10-digit number.
-      </p>
+      <form id="loginForm" onsubmit="doLogin(event)">
+        <label for="loginId">Mobile Number or Email *</label>
+        <input id="loginId" placeholder="e.g. 9876543211 or admin@farmercart.in" required autocomplete="username">
+
+        <label for="loginPass">Password *</label>
+        <input id="loginPass" type="password" placeholder="Enter your password" required autocomplete="current-password">
+
+        <button type="submit" class="btn btn-buy" style="width:100%;padding:13px;margin-top:16px">Sign In →</button>
+      </form>
+
+      <form id="registerForm" class="hidden" onsubmit="doRegister(event)">
+        <div class="row">
+          <div>
+            <label for="regName">Full Name *</label>
+            <input id="regName" placeholder="e.g. Ramesh Kumar" required>
+          </div>
+          <div>
+            <label for="regRole">Account Type *</label>
+            <select id="regRole">
+              <option value="buyer">Customer / Buyer</option>
+              <option value="farmer">Farmer Seller</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="regMobile">Mobile Number *</label>
+            <input id="regMobile" type="tel" maxlength="10" placeholder="10-digit number" required>
+          </div>
+          <div>
+            <label for="regVillage">Village / City</label>
+            <input id="regVillage" placeholder="e.g. Greater Noida">
+          </div>
+        </div>
+
+        <label for="regEmail">Email Address</label>
+        <input id="regEmail" type="email" placeholder="name@example.com" autocomplete="email">
+
+        <label for="regAddress">Delivery Address (Optional)</label>
+        <input id="regAddress" placeholder="House No, Village, District">
+
+        <label for="regPass">Password (min 6 chars) *</label>
+        <input id="regPass" type="password" minlength="6" placeholder="Create password" required autocomplete="new-password">
+
+        <button type="submit" class="btn btn-buy" style="width:100%;padding:13px;margin-top:16px">Create Account →</button>
+      </form>
 
       <hr style="margin:16px 0;border:none;border-top:1px solid #eee">
       <a href="index.html" class="btn-outline" style="width:100%;text-align:center">Continue as Guest - Start Shopping</a>
+
+      <details style="margin-top:14px;font-size:12px;color:#555">
+        <summary style="cursor:pointer;font-weight:700">⚙️ Backend Server Settings (Optional)</summary>
+        <p style="margin:6px 0">Running <code>node server/server.js</code> on another host or port? Set its URL below:</p>
+        <div style="display:flex;gap:8px;align-items:center">
+          <label for="fcApiInput" class="sr-only">Backend API URL</label>
+          <input id="fcApiInput" placeholder="http://localhost:5000">
+          <button type="button" class="btn-outline" onclick="saveApiServer()">Connect</button>
+        </div>
+      </details>
     </div>
   </div>
 </main>
@@ -89,38 +147,87 @@
 </footer>
 
 <script src="products.js"></script>
+<script src="api.js"></script>
 <script src="main.js"></script>
 <script>
-function sendCode() {
-  const mob = document.getElementById('loginMobile').value.trim();
-  if (mob.length !== 10 || isNaN(mob)) {
-    showToast('Please enter a valid 10-digit mobile number.');
-    return;
-  }
-  document.getElementById('otpBox').style.display = 'block';
-  const btn = document.getElementById('mainBtn');
-  btn.textContent = 'Verify & Continue →';
-  btn.setAttribute('onclick', 'verifyCode()');
-  showToast('Demo code sent: 1234');
+function switchAuthTab(tab) {
+  document.getElementById('authErr').classList.add('hidden');
+  const isLogin = tab === 'login';
+  document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+  document.getElementById('registerForm').classList.toggle('hidden', isLogin);
+  document.getElementById('tabLogin').classList.toggle('active', isLogin);
+  document.getElementById('tabRegister').classList.toggle('active', !isLogin);
 }
 
-function verifyCode() {
-  const mob = document.getElementById('loginMobile').value.trim();
-  const otp = document.getElementById('loginOtp').value.trim();
-  if (otp !== '1234') {
-    showToast('Incorrect code. Demo code is 1234.');
-    return;
-  }
-  if (mob === '9876543210') {
-    localStorage.setItem('fc_user', 'owner');
-    showToast('Welcome! Opening Seller Dashboard...');
-    setTimeout(() => { location.href = 'farmernew.html'; }, 700);
+function showErr(msg) {
+  const el = document.getElementById('authErr');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+}
+
+function fillDemo(role) {
+  switchAuthTab('login');
+  if (role === 'admin') {
+    document.getElementById('loginId').value = 'admin@farmercart.in';
+    document.getElementById('loginPass').value = 'admin123';
+  } else if (role === 'farmer') {
+    document.getElementById('loginId').value = '9000000001';
+    document.getElementById('loginPass').value = 'farmer123';
   } else {
-    localStorage.setItem('fc_user', mob);
-    showToast('Welcome! Redirecting to store...');
-    setTimeout(() => { location.href = 'index.html'; }, 700);
+    document.getElementById('loginId').value = '9876543211';
+    document.getElementById('loginPass').value = 'buyer123';
   }
 }
+
+async function doLogin(e) {
+  e.preventDefault();
+  document.getElementById('authErr').classList.add('hidden');
+  try {
+    const id = document.getElementById('loginId').value.trim();
+    const pass = document.getElementById('loginPass').value;
+    const res = await FarmerAPI.login(id, pass);
+    showToast(`Welcome back, ${res.user.name}!`);
+    setTimeout(() => {
+      location.href = (res.user.role === 'farmer' || res.user.role === 'admin') ? 'farmernew.html' : 'index.html';
+    }, 600);
+  } catch (err) {
+    showErr(err.message);
+  }
+}
+
+async function doRegister(e) {
+  e.preventDefault();
+  document.getElementById('authErr').classList.add('hidden');
+  try {
+    const payload = {
+      name: document.getElementById('regName').value.trim(),
+      role: document.getElementById('regRole').value,
+      mobile: document.getElementById('regMobile').value.trim(),
+      village: document.getElementById('regVillage').value.trim(),
+      email: document.getElementById('regEmail').value.trim(),
+      address: document.getElementById('regAddress').value.trim(),
+      password: document.getElementById('regPass').value
+    };
+    const res = await FarmerAPI.register(payload);
+    showToast(`Account created! Welcome, ${res.user.name}`);
+    setTimeout(() => {
+      location.href = res.user.role === 'farmer' ? 'farmernew.html' : 'index.html';
+    }, 600);
+  } catch (err) {
+    showErr(err.message);
+  }
+}
+
+async function saveApiServer() {
+  FarmerAPI.setApiBase(document.getElementById('fcApiInput').value);
+  await FarmerAPI.init();
+  refreshHeaderSession();
+  showToast(FarmerAPI.getMode() === 'backend' ? 'Connected to Backend API!' : 'Backend unreachable — using Demo Mode.');
+}
+
+window.onFarmerCartReady = function () {
+  document.getElementById('fcApiInput').value = FarmerAPI.getApiBase();
+};
 </script>
 </body>
 </html>

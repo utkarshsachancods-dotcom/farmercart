@@ -93,9 +93,10 @@
 </footer>
 
 <script src="products.js"></script>
+<script src="api.js"></script>
 <script src="main.js"></script>
 <script>
-const allCatalog = getCatalog();
+let allCatalog = getCatalog();
 
 function buildChips() {
   const counts = {
@@ -187,6 +188,13 @@ if (params.get('q')) {
 
 buildChips();
 renderList();
+window.onFarmerCartReady = function () {
+  if (window._fcLiveCatalog && window._fcLiveCatalog.length) {
+    allCatalog = window._fcLiveCatalog;
+    buildChips();
+    renderList();
+  }
+};
 </script>
 </body>
 </html>

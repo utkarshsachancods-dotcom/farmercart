@@ -21,6 +21,7 @@
       <option value="en">🌐 EN</option>
       <option value="hi">🌐 हिन्दी</option>
     </select>
+    <a href="login.html" class="head-btn" data-en="Login">Login</a>
     <a href="cart.html" class="head-cart">🛒 Cart (<span id="cartCount">0</span>)</a>
     <button type="button" id="menuToggleBtn" class="menu-toggle" aria-expanded="false" aria-controls="mainNav" onclick="toggleNav()">☰ Menu</button>
   </div>
@@ -43,7 +44,7 @@
 
 <main style="max-width:900px">
   <div class="section-title">
-    <h1 style="font-size:20px;color:#1b5e20">Checkout - Address &amp; Payment</h1>
+    <h1 style="font-size:20px;color:#1b5e20">Checkout - Address, Coupon &amp; Payment</h1>
     <a href="cart.html" class="section-link">← Back to Cart</a>
   </div>
 
@@ -78,16 +79,27 @@
     </div>
 
     <div class="card">
-      <h2>2. Payment Method</h2>
-      <label class="radio-label"><input type="radio" name="pay" value="Cash on Delivery (COD)" checked> Cash on Delivery (COD)</label>
-      <label class="radio-label"><input type="radio" name="pay" value="UPI"> UPI - PhonePe / Google Pay</label>
-      <label class="radio-label"><input type="radio" name="pay" value="Card"> Debit / Credit Card</label>
+      <h2>2. Apply Promo Code (Optional)</h2>
+      <p style="font-size:12px;color:#555">Try: <code>KISAN10</code> (10% off ₹200+), <code>WELCOME50</code> (₹50 off ₹299+), or <code>FREEDEL</code></p>
+      <div class="coupon-row">
+        <label for="couponInput" class="sr-only">Promo code</label>
+        <input id="couponInput" placeholder="Enter promo code e.g. KISAN10">
+        <button type="button" class="btn-outline" onclick="applyCoupon()">Apply Coupon</button>
+      </div>
+      <p id="couponMsg" style="font-size:13px;font-weight:700"></p>
     </div>
 
     <div class="card">
-      <h2>3. Order Summary</h2>
+      <h2>3. Payment Method</h2>
+      <label class="radio-label"><input type="radio" name="pay" value="Cash on Delivery (COD)" checked> Cash on Delivery (COD)</label>
+      <label class="radio-label"><input type="radio" name="pay" value="UPI (PhonePe / Google Pay)"> UPI - PhonePe / Google Pay</label>
+      <label class="radio-label"><input type="radio" name="pay" value="Debit / Credit Card"> Debit / Credit Card</label>
+    </div>
+
+    <div class="card">
+      <h2>4. Order Summary</h2>
       <div id="summary" style="margin-top:8px"></div>
-      <p style="margin-top:10px;color:#1b5e20;font-weight:700">Order will go directly to FarmerCart for confirmation.</p>
+      <p style="margin-top:10px;color:#1b5e20;font-weight:700">Your order is saved to the FarmerCart database for live tracking.</p>
     </div>
 
     <button class="btn btn-buy" type="submit" style="padding:14px 34px;font-size:16px">PLACE ORDER →</button>
@@ -101,23 +113,52 @@
 </footer>
 
 <script src="products.js"></script>
+<script src="api.js"></script>
 <script src="main.js"></script>
 <script>
 const cart = JSON.parse(localStorage.getItem('fc_cart') || '[]');
-const total = cart.reduce((s, c) => s + c.price * (Number(c.qty) || 1), 0);
-const delivery = total >= 499 ? 0 : 40;
-const finalAmount = total + delivery;
+const subtotal = cart.reduce((s, c) => s + c.price * (Number(c.qty) || 1), 0);
+let appliedCoupon = '';
+let discountAmt = 0;
+let deliveryAmt = subtotal >= 499 ? 0 : 40;
 
-if (cart.length === 0) {
-  document.getElementById('emptyNotice').style.display = 'block';
-  document.getElementById('checkoutForm').style.display = 'none';
-} else {
+function renderSummary() {
+  if (cart.length === 0) {
+    document.getElementById('emptyNotice').style.display = 'block';
+    document.getElementById('checkoutForm').style.display = 'none';
+    return;
+  }
+  const finalAmount = Math.max(0, subtotal - discountAmt + deliveryAmt);
   document.getElementById('summary').innerHTML =
-    cart.map(c => `<p>${c.name} — ${c.qty} × ₹${c.price} = <b>₹${c.price * c.qty}</b></p>`).join('') +
-    `<hr style="margin:10px 0;border:none;border-top:1px solid #e8e0c9"><p>Subtotal: ₹${total} + Delivery: ${delivery === 0 ? 'FREE' : '₹' + delivery} = <b>₹${finalAmount}</b></p>`;
+    cart.map(c => `<p>${esc(c.name)} — ${c.qty} × ₹${c.price} = <b>₹${c.price * c.qty}</b></p>`).join('') +
+    `<hr style="margin:10px 0;border:none;border-top:1px solid #e8e0c9">
+    <p>Subtotal: <b>₹${subtotal}</b></p>
+    ${discountAmt > 0 ? `<p style="color:#15803d">Coupon Discount (${esc(appliedCoupon)}): <b>-₹${discountAmt}</b></p>` : ''}
+    <p>Delivery Charges: <b>${deliveryAmt === 0 ? 'FREE' : '₹' + deliveryAmt}</b></p>
+    <h3 style="margin-top:6px">Total Payable: ₹${finalAmount}</h3>`;
 }
 
-function placeOrder(e) {
+async function applyCoupon() {
+  const code = document.getElementById('couponInput').value.trim().toUpperCase();
+  const msgEl = document.getElementById('couponMsg');
+  const res = await FarmerAPI.validateCoupon(subtotal, code);
+  if (res.valid) {
+    appliedCoupon = res.code;
+    discountAmt = res.discount;
+    deliveryAmt = res.delivery;
+    msgEl.style.color = '#15803d';
+    msgEl.textContent = '✅ ' + res.message;
+  } else {
+    appliedCoupon = '';
+    discountAmt = 0;
+    deliveryAmt = subtotal >= 499 ? 0 : 40;
+    msgEl.style.color = '#b91c1c';
+    msgEl.textContent = '❌ ' + (res.message || 'Invalid coupon');
+  }
+  renderSummary();
+}
+
+async function placeOrder(e) {
   e.preventDefault();
   const name = document.getElementById('cName').value.trim();
   const phone = document.getElementById('cPhone').value.trim();
@@ -130,20 +171,29 @@ function placeOrder(e) {
     return;
   }
   const pay = document.querySelector('input[name="pay"]:checked').value;
-  const orderId = 'FC' + Math.floor(10000 + Math.random() * 90000);
-  const order = {
-    id: orderId, name, phone, addr, pin, city, pay,
-    total: finalAmount, items: cart, status: 'Ordered',
-    date: new Date().toLocaleString('en-IN')
-  };
-  const orders = JSON.parse(localStorage.getItem('fc_orders') || '[]');
-  orders.unshift(order);
-  localStorage.setItem('fc_orders', JSON.stringify(orders));
-  localStorage.setItem('fc_cart', '[]');
-  updateCartCount();
-  showToast('Order placed! Order ID: ' + orderId);
-  setTimeout(() => { location.href = 'orders.html'; }, 800);
+  try {
+    const res = await FarmerAPI.createOrder({
+      name, phone, addr, pin, city, pay, coupon: appliedCoupon, items: cart
+    });
+    localStorage.setItem('fc_cart', '[]');
+    updateCartCount();
+    showToast('Order placed! Order ID: ' + res.order.id);
+    setTimeout(() => { location.href = 'orders.html'; }, 800);
+  } catch (err) {
+    showToast(err.message);
+  }
 }
+
+window.onFarmerCartReady = function () {
+  const user = FarmerAPI.getCurrentUser();
+  if (user) {
+    if (!document.getElementById('cName').value) document.getElementById('cName').value = user.name || '';
+    if (!document.getElementById('cPhone').value) document.getElementById('cPhone').value = user.mobile || '';
+    if (!document.getElementById('cCity').value) document.getElementById('cCity').value = user.village || '';
+    if (!document.getElementById('cAddr').value) document.getElementById('cAddr').value = user.address || '';
+  }
+  renderSummary();
+};
 </script>
 </body>
 </html>

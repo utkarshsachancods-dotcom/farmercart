@@ -1,5 +1,7 @@
-// FarmerCart Shared Product Catalog
-window.CATEGORY_IMAGES = {
+// FarmerCart Shared Product Catalog (Browser + Node.js compatible)
+const fcRoot = typeof window !== 'undefined' ? window : globalThis;
+
+fcRoot.CATEGORY_IMAGES = {
   Seed: 'images/seeds.svg',
   Fertilizer: 'images/fertilizer.svg',
   Pesticide: 'images/pesticides.svg',
@@ -8,7 +10,7 @@ window.CATEGORY_IMAGES = {
   Tools: 'images/tools.svg'
 };
 
-window.FARMER_DIRECTORY = [
+fcRoot.FARMER_DIRECTORY = [
   { farmer: 'Ram Singh', mobile: '9000000001', village: 'Greater Noida' },
   { farmer: 'Mohan Yadav', mobile: '9000000002', village: 'Dadri' },
   { farmer: 'Suresh Kumar', mobile: '9000000003', village: 'Jewar' },
@@ -16,7 +18,7 @@ window.FARMER_DIRECTORY = [
 ];
 
 function fcMakeProduct(cat, item, idx) {
-  const f = window.FARMER_DIRECTORY[idx % window.FARMER_DIRECTORY.length];
+  const f = fcRoot.FARMER_DIRECTORY[idx % fcRoot.FARMER_DIRECTORY.length];
   const baseRatings = 180 + ((item.id * 73) % 2400);
   return {
     id: item.id,
@@ -27,7 +29,7 @@ function fcMakeProduct(cat, item, idx) {
     rating: item.rating || '4.5',
     reviews: baseRatings.toLocaleString('en-IN'),
     emoji: item.emoji,
-    img: window.CATEGORY_IMAGES[cat] || 'images/seeds.svg',
+    img: fcRoot.CATEGORY_IMAGES[cat] || 'images/seeds.svg',
     stock: item.stock || 'In Stock',
     desc: item.desc || '',
     tag: item.tag || '',
@@ -212,7 +214,7 @@ const RAW_TOOLS = [
   {id:604,name:'Heavy Duty Sickle (Hansiya)',price:189,old:279,rating:'4.4',emoji:'🧰',stock:'In Stock',desc:'Forged steel harvesting sickle',tag:''}
 ];
 
-window.ALL_PRODUCTS = [
+fcRoot.ALL_PRODUCTS = [
   ...RAW_SEEDS.map((item, i) => fcMakeProduct('Seed', item, i)),
   ...RAW_FERTILIZERS.map((item, i) => fcMakeProduct('Fertilizer', item, i)),
   ...RAW_PESTICIDES.map((item, i) => fcMakeProduct('Pesticide', item, i)),
@@ -221,4 +223,13 @@ window.ALL_PRODUCTS = [
   ...RAW_TOOLS.map((item, i) => fcMakeProduct('Tools', item, i))
 ];
 
-window.FEATURED_DEAL_IDS = [101, 102, 201, 202, 207, 301, 303, 401, 402, 501, 502, 315];
+fcRoot.FEATURED_DEAL_IDS = [101, 102, 201, 202, 207, 301, 303, 401, 402, 501, 502, 315];
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    ALL_PRODUCTS: fcRoot.ALL_PRODUCTS,
+    CATEGORY_IMAGES: fcRoot.CATEGORY_IMAGES,
+    FARMER_DIRECTORY: fcRoot.FARMER_DIRECTORY,
+    FEATURED_DEAL_IDS: fcRoot.FEATURED_DEAL_IDS
+  };
+}

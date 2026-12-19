@@ -110,10 +110,12 @@
 </footer>
 
 <script src="products.js"></script>
+<script src="api.js"></script>
 <script src="main.js"></script>
 <script>
-const fertProducts = getCatalog().filter(p => p.cat === 'Fertilizer');
+function getFertProducts() { return (window._fcLiveCatalog || getCatalog()).filter(p => p.cat === 'Fertilizer'); }
 function render() {
+  const fertProducts = getFertProducts();
   const q = (document.getElementById('searchInput2').value || '').trim().toLowerCase();
   const sort = document.getElementById('sort').value;
   const pr = document.getElementById('price').value;
@@ -129,6 +131,7 @@ function render() {
     : '<div class="card">No fertilizers match your filter.</div>';
 }
 render();
+window.onFarmerCartReady = render;
 </script>
 </body>
 </html>

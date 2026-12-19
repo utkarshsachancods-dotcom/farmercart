@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details - FarmerCart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">🌾 FarmerCart<span>Direct From Farmer</span></a>
+  <form class="search-box" onsubmit="return searchFromHeader(event)">
+    <label for="headerSearch" class="sr-only">Search products</label>
+    <input id="headerSearch" type="search" placeholder="Search Seeds, Fertilizer, Pesticides, Mango, Tomato...">
+    <button type="submit" aria-label="Search">🔍</button>
+  </form>
+  <div class="header-actions">
+    <label for="langSelect" class="sr-only">Language</label>
+    <select id="langSelect" class="lang-small" aria-label="Select Language">
+      <option value="en">🌐 EN</option>
+      <option value="hi">🌐 हिन्दी</option>
+    </select>
+    <a href="farmer-register.html" class="head-btn" data-en="Become Seller">👨‍🌾 Become Seller</a>
+    <a href="login.html" class="head-btn" data-en="Login">Login</a>
+    <a href="cart.html" class="head-cart">🛒 Cart (<span id="cartCount">0</span>)</a>
+    <button type="button" id="menuToggleBtn" class="menu-toggle" aria-expanded="false" aria-controls="mainNav" onclick="toggleNav()">☰ Menu</button>
+  </div>
+</header>
+
+<nav id="mainNav" aria-label="Main navigation">
+  <a href="index.html" data-en="Home">Home</a>
+  <a href="available.html" data-en="All Products">All Products</a>
+  <a href="seeds.html" data-en="Seeds">Seeds</a>
+  <a href="fertilizer.html" data-en="Fertilizer">Fertilizer</a>
+  <a href="pesticides.html" data-en="Pesticides">Pesticides</a>
+  <a href="fresh-crops.html" data-en="Fresh Crops">Fresh Crops</a>
+  <a href="grocery.html" data-en="Grocery">Grocery</a>
+  <a href="crop.html" data-en="Crop Info">Crop Info</a>
+  <a href="farmernew.html" data-en="Farmer Products">Farmer Products</a>
+  <a href="farmer-register.html" class="nav-seller" data-en="Become Seller">👨‍🌾 Become Seller</a>
+  <a href="orders.html" data-en="My Orders">My Orders</a>
+  <a href="help.html" data-en="Help">Help</a>
+</nav>
+
+<main>
+  <div style="margin-bottom:12px">
+    <a href="available.html" class="section-link">← Back to All Products</a>
+  </div>
+
+  <div id="detailContainer">
+    <div class="card">Loading product details...</div>
+  </div>
+
+  <section id="reviewsSection" class="card hidden" style="margin-top:20px">
+    <h2>⭐ Customer Reviews &amp; Ratings</h2>
+    <div id="reviewsList" style="margin-top:10px"></div>
+
+    <form id="reviewForm" style="margin-top:18px;padding-top:14px;border-top:1px solid #e8e0c9" onsubmit="submitReview(event)">
+      <h3>Write a Review</h3>
+      <div class="row">
+        <div>
+          <label for="revRating">Rating *</label>
+          <select id="revRating">
+            <option value="5">★★★★★ (5 - Excellent)</option>
+            <option value="4">★★★★☆ (4 - Good)</option>
+            <option value="3">★★★☆☆ (3 - Average)</option>
+            <option value="2">★★☆☆☆ (2 - Fair)</option>
+            <option value="1">★☆☆☆☆ (1 - Poor)</option>
+          </select>
+        </div>
+        <div>
+          <label for="revComment">Your Review *</label>
+          <input id="revComment" placeholder="Share product quality & delivery experience..." required>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-buy" style="margin-top:12px">Submit Review →</button>
+    </form>
+  </section>
+
+  <section id="relatedSection" class="hidden">
+    <div class="section-title"><h2>Related Products</h2></div>
+    <div class="grid" id="relatedGrid"></div>
+  </section>
+</main>
+
+<footer>
+  <b>FarmerCart | Direct From Farmer Seller</b><br>
+  Seeds • Fertilizer • Pesticides • Fresh Crops • Grocery • Farm Tools<br>
+  Support: 📞 <a href="tel:+919876543210">9876543210</a> • ✉️ support@farmercart.in • Greater Noida, UP
+</footer>
+
+<script src="products.js"></script>
+<script src="api.js"></script>
+<script src="main.js"></script>
+<script>
+const productId = new URLSearchParams(location.search).get('id') || '101';
+let detailQty = 1;
+let activeProduct = null;
+
+function changeDetailQty(delta) {
+  detailQty = Math.max(1, detailQty + delta);
+  const el = document.getElementById('detailQtyVal');
+  if (el) el.textContent = detailQty;
+}
+
+async function loadProductPage() {
+  const box = document.getElementById('detailContainer');
+  try {
+    const data = await FarmerAPI.getProductDetail(productId);
+    const p = data.product;
+    activeProduct = p;
+    document.title = p.name + ' - FarmerCart';
+
+    const off = p.old > p.price ? Math.round((1 - p.price / p.old) * 100) : 0;
+    const wishIds = FarmerAPI.getWishlistIds();
+    const isSaved = wishIds.includes(Number(p.id));
+    const waMsg = encodeURIComponent(`Hello ${p.farmer || 'FarmerCart'}, I am interested in "${p.name}" (₹${p.price}) on FarmerCart.`);
+
+    box.innerHTML = `<div class="product-detail-wrap">
+      <div class="detail-img-box">
+        <img src="${esc(p.img || 'images/seeds.svg')}" alt="${esc(p.name)}">
+      </div>
+      <div>
+        <span class="badge">${esc(p.cat)} • ${esc(p.stock || 'In Stock')}</span>
+        <h1 style="font-size:26px;color:#1b5e20;margin-top:8px">${esc(p.name)}</h1>
+        <p style="margin:8px 0"><span class="p-rating">${esc(p.rating)} ★</span> <span class="rating-count">${esc(p.reviews || '1')} Verified Ratings</span></p>
+        <p class="p-price" style="font-size:26px">₹${p.price} ${p.old ? `<span class="p-old">₹${p.old}</span>` : ''} ${off > 0 ? `<span class="p-off">${off}% off</span>` : ''}</p>
+        <p style="margin:12px 0;color:#444">${esc(p.desc || 'Direct farm-sourced quality product.')}</p>
+
+        <div class="farmer-box" style="text-align:left">
+          👨‍🌾 <b>Farmer / Seller:</b> ${esc(p.farmer || 'FarmerCart Team')}<br>
+          📍 <b>Location:</b> ${esc(p.village || 'Greater Noida')} • 📞 <b>Mobile:</b> ${esc(p.mobile || '9876543210')}
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px;margin:14px 0;flex-wrap:wrap">
+          <b>Quantity:</b>
+          <button type="button" class="btn-outline" style="padding:5px 12px" onclick="changeDetailQty(-1)">−</button>
+          <b id="detailQtyVal">${detailQty}</b>
+          <button type="button" class="btn-outline" style="padding:5px 12px" onclick="changeDetailQty(1)">+</button>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" class="btn" onclick="addToCart(${p.id}, detailQty)">🛒 ADD TO CART</button>
+          <button type="button" class="btn btn-buy" onclick="buyNow(${p.id}, detailQty)">⚡ BUY NOW</button>
+          <button type="button" class="btn-outline" onclick="handleWishlistClick(this, ${p.id})">${isSaved ? '❤️ Saved' : '🤍 Wishlist'}</button>
+        </div>
+
+        <div class="contact-actions" style="max-width:340px;margin-top:12px">
+          <a href="tel:+91${esc(p.mobile || '9876543210')}" class="contact-link call-link">📞 Call Farmer</a>
+          <a href="https://wa.me/91${esc(p.mobile || '9876543210')}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="contact-link wa-link">💬 WhatsApp Farmer</a>
+        </div>
+
+        <div class="cat-info" style="padding:12px;margin-top:14px;font-size:13px">
+          <b>🎁 Available Offers:</b> Use code <code>KISAN10</code> (10% off above ₹200), <code>WELCOME50</code> (₹50 off above ₹299), or <code>FREEDEL</code> for free delivery!
+        </div>
+      </div>
+    </div>`;
+
+    document.getElementById('reviewsSection').classList.remove('hidden');
+    document.getElementById('reviewsList').innerHTML = data.reviews.length
+      ? data.reviews.map(r => `<div class="cat-review"><b>${esc(r.author)} — ${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</b><p>${esc(r.comment)}</p></div>`).join('')
+      : '<p style="color:#555">No written reviews yet. Be the first to review this product!</p>';
+
+    if (data.related && data.related.length) {
+      document.getElementById('relatedSection').classList.remove('hidden');
+      document.getElementById('relatedGrid').innerHTML = data.related.map(rp => renderProductCard(rp, { showFarmer: false, showContact: false })).join('');
+    }
+  } catch (err) {
+    box.innerHTML = `<div class="card"><h2>Product Not Found</h2><p style="margin:8px 0">${esc(err.message)}</p><a href="available.html" class="btn-buy">Browse All Products →</a></div>`;
+  }
+}
+
+async function submitReview(e) {
+  e.preventDefault();
+  try {
+    const rating = document.getElementById('revRating').value;
+    const comment = document.getElementById('revComment').value.trim();
+    await FarmerAPI.addReview(productId, rating, comment);
+    document.getElementById('revComment').value = '';
+    showToast('Thank you! Your review has been saved.');
+    await loadProductPage();
+  } catch (err) {
+    showToast(err.message);
+    if (err.message.toLowerCase().includes('sign in')) {
+      setTimeout(() => { location.href = 'login.html'; }, 1000);
+    }
+  }
+}
+
+window.onFarmerCartReady = loadProductPage;
+</script>
+</body>
+</html>
